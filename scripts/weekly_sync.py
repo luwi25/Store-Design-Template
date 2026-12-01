@@ -828,7 +828,7 @@ def run_tests(repo):
 
 def main():
     scope = os.environ.get('SALES_SYNC_SCOPE', 'all') or 'all'
-    if scope not in ('all', 'home-template-3'):
+    if scope not in ('all', 'home-template-3', 'basak-mambaling-v2'):
         raise ValueError('Unsupported sales sync scope: ' + scope)
     log('Sales sync scope: ' + scope)
     base_url, api_key = load_api_key()
@@ -848,6 +848,8 @@ def main():
     for store_id, cfg in STORES.items():
         if scope == 'home-template-3' and store_id != 'home-express-basak':
             continue
+        if scope == 'basak-mambaling-v2' and store_id not in ('home-express-basak', 'pesoplus-mambaling'):
+            continue
         if cfg.get('optional_api_store') and not optional_store_available(base_url, api_key, store_id):
             continue
         try:
@@ -863,6 +865,12 @@ def main():
             if not last_week.get('complete') or len(rows) < 20:
                 raise RuntimeError('Template #3 needs a completed week with sufficient sales data; no changes published.')
             entries = apply_home_template_3(REPO, state, products_by_id, cfg['prefix'], rows)
+            all_entries += [(store_id, *entry) for entry in entries]
+            continue
+        if scope == 'basak-mambaling-v2':
+            if not last_week.get('complete') or len(rows) < 20:
+                raise RuntimeError('Version 2 needs a completed week with sufficient sales data; no changes published.')
+            entries = apply_version_2_pair(REPO, state, products_by_id, cfg['prefix'], rows, store_id)
             all_entries += [(store_id, *entry) for entry in entries]
             continue
         if cfg.get('ranked_pair'):

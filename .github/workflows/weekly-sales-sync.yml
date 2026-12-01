@@ -12,6 +12,7 @@ on:
         options:
           - all
           - home-template-3
+          - basak-mambaling-v2
 permissions:
   contents: write
 concurrency:

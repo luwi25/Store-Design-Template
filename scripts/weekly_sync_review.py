@@ -243,6 +243,29 @@ class ManualScopeReview(unittest.TestCase):
                     sync.main()  # Stop before Git operations.
                 fetch.assert_called_once_with('test','test','home-express-basak')
                 apply.assert_called_once()
+    def test_manual_scope_only_calls_basak_mambaling_v2(self):
+        import os
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root/'defaults').mkdir()
+            (root/'defaults/project.json').write_text(json.dumps({'sourceRevision':1, 'state':{'products':[]}}))
+            with patch.dict(os.environ, {'SALES_SYNC_SCOPE':'basak-mambaling-v2'}), \
+                 patch.object(sync,'REPO',root), \
+                 patch.object(sync,'load_api_key',return_value=('test','test')), \
+                 patch.object(sync,'fetch_catalog_and_last_week',return_value=([{'department':'Kitchenware'}]*20, {'complete':True})) as fetch, \
+                 patch.object(sync,'apply_version_2_pair',return_value=[]) as apply, \
+                 patch.object(sync,'apply_side',side_effect=AssertionError('Other templates must not run')), \
+                 patch.object(sync,'apply_collection',side_effect=AssertionError('Template 2 must not run')), \
+                 patch.object(sync,'apply_ranked_pair',side_effect=AssertionError('Other store must not run')), \
+                 patch.object(sync,'merge_catalog_duplicates',side_effect=AssertionError('No global merge')), \
+                 patch.object(sync,'run_tests',return_value=False), \
+                 patch.object(sync,'flush_log'):
+                with self.assertRaises(SystemExit):
+                    sync.main()  # Stop before Git operations.
+                self.assertEqual([c.args[2] for c in fetch.call_args_list],['home-express-basak','pesoplus-mambaling'])
+                self.assertEqual([c.args[-1] for c in apply.call_args_list],['home-express-basak','pesoplus-mambaling'])
 
 
 if __name__ == '__main__':
