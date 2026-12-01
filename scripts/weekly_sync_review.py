@@ -131,7 +131,7 @@ class LandscapeTemplate3Review(unittest.TestCase):
         state = json.loads((sync.REPO / 'defaults/project.json').read_text(encoding='utf-8'))['state']
         rows = [dict(stockno=f'T3-{d}-{i}', name=f'Product {d}-{i}', units=1000-d*30-i,
                      department=f'Dept {d}', category=f'Category {d}', retail_price=100+i,
-                     image_url='') for d in range(10) for i in range(12)]
+                     image_url='') for d in range(18) for i in range(12)]
         for key in ('homeV2Front', 'homeV2Back'):
             for slot in state[key]['slots']:
                 slot.update(textSizes={'name':120}, image='old-photo', details={'name':'Old item'}, discountPercent=20)
@@ -152,11 +152,12 @@ class LandscapeTemplate3Review(unittest.TestCase):
         entries = self.apply(state, rows)
         self.assertEqual(len(entries), 91)
         for key, groups in [('homeV2Front',7), ('homeV2Back',10)]:
-            self.assertEqual(state[key]['groupNames'][:groups], [f'Dept {i}' for i in range(groups)])
+            self.assertEqual(state[key]['groupNames'][:groups], [f'Dept {i}' for i in range(7 if key=='homeV2Back' else 0,(7 if key=='homeV2Back' else 0)+groups)])
             for group in range(groups):
                 slots = [s for s in state[key]['slots'] if s['group']==group]
-                start = 5 if key == 'homeV2Back' and group < 7 else 0
-                self.assertEqual([s['productId'] for s in slots], [f'T3-{group}-{i}' for i in range(start,start+5)])
+                start = 0
+                department = group+7 if key=='homeV2Back' else group
+                self.assertEqual([s['productId'] for s in slots], [f'T3-{department}-{i}' for i in range(start,start+5)])
                 for i, slot in enumerate(slots):
                     self.assertEqual(slot['textSizes'], {'name':120})
                     self.assertNotIn('image', slot)
@@ -178,13 +179,13 @@ class LandscapeTemplate3Review(unittest.TestCase):
                 self.assertTrue(all('image' not in s and s['discountPercent']==0 for s in slots))
                 self.assertTrue(all(s['textSizes']=={'name':120} for s in slots))
 
-    def test_partial_back_category_uses_remaining_products_without_wraparound(self):
+    def test_back_does_not_repeat_front_categories_when_sales_are_sparse(self):
         state, rows = self.scenario()
         self.apply(state, rows[:7])
         front=[s['productId'] for s in state['homeV2Front']['slots'] if s['group']==0]
         back=[s['productId'] for s in state['homeV2Back']['slots'] if s['group']==0]
         self.assertEqual(front,[f'T3-0-{i}' for i in range(5)])
-        self.assertEqual(back,['T3-0-5','T3-0-6',None,None,None])
+        self.assertEqual(back,[None]*5)
 
     def test_invalid_back_aborts_before_front_changes(self):
         state, rows = self.scenario()
@@ -204,9 +205,10 @@ class LandscapeTemplate3Review(unittest.TestCase):
         self.assertTrue(all(c.args[3]=='sales-ppm' for c in upsert.call_args_list))
         for key, count in [('pesoV2Front',8),('pesoV2Back',10)]:
             for group in range(count):
-                start=5 if key=='pesoV2Back' and group<8 else 0
+                start=0
+                department=group+8 if key=='pesoV2Back' else group
                 self.assertEqual([slot['productId'] for slot in state[key]['slots'] if slot['group']==group],
-                                 [f'T3-{group}-{i}' for i in range(start,start+5)])
+                                 [f'T3-{department}-{i}' for i in range(start,start+5)])
         for key in before:
             if key not in ('pesoV2Front','pesoV2Back'):
                 self.assertEqual(state[key],before[key],key)

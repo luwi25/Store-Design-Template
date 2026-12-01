@@ -31,9 +31,9 @@ Both stores' Template #2 designs are included in the same Monday run:
     sales. Pesoplus Template #2 has no protected Christmas Bundles row.
 
 Home Express Version 2 (Template #3) and Pesoplus Version 2 rank departments independently of
-the older designs. Within each Version 2 pair, category product ranks continue
-from Front to Back without repeats. Extra back categories start at their first
-product. Home Express Front group 7 independently shows the top six eligible
+the older designs. Within each Version 2 pair, category ranks continue
+from Front to Back without repeating departments. Each category uses its
+highest-selling products. Home Express Front group 7 independently shows the top six eligible
 products (overlap with category sections is allowed). Pesoplus keeps its store
 information panel unchanged and has no added best-seller section.
 
@@ -707,7 +707,7 @@ def apply_home_template_3(repo, state, products_by_id, prefix, rows):
 
 
 def apply_version_2_pair(repo, state, products_by_id, prefix, rows, store_id):
-    """Rank departments once and continue each product list from front to back.
+    """Rank departments once and continue category positions from front to back.
 
     Only Home Express Basak has an existing right-panel best-seller showcase.
     Keep geometry and typography; do not consume category ranks for that showcase.
@@ -738,20 +738,18 @@ def apply_version_2_pair(repo, state, products_by_id, prefix, rows, store_id):
         if code not in unique or row['units'] > unique[code]['units']:
             unique[code] = row
     ranked = sorted(unique.values(), key=lambda row: (-row['units'], stock_key(row['stockno'])))
-    # Both layouts use five-product category rows. The back has additional
-    # categories after those shared with the front; those start at product one.
+    # One department ranking spans both sides; the showcase consumes no rank.
     totals = defaultdict(float)
     department_items = defaultdict(list)
     for item in ranked:
         totals[item['department']] += item['units']
         department_items[item['department']].append(item)
     departments = sorted(totals, key=lambda name: (-totals[name], name))
-    cursors = defaultdict(int)
+    category_rank = 0
     entries = []
     for side, (key, template_id, counts) in enumerate(specs):
         template = state[key]
         featured = featured_group if side == 0 else None
-        category_rank = 0
         for group in range(len(counts)):
             if group == featured:
                 label, items = 'Best sellers', ranked[:counts[group]]
@@ -759,9 +757,7 @@ def apply_version_2_pair(repo, state, products_by_id, prefix, rows, store_id):
                 department = departments[category_rank] if category_rank < len(departments) else None
                 category_rank += 1
                 label = DEPARTMENT_LABEL_OVERRIDES.get(department, department) if department else 'No sales this week'
-                offset = cursors[department]
-                items = department_items[department][offset:offset+counts[group]]
-                cursors[department] += counts[group]
+                items = department_items[department][:counts[group]]
                 template['groupNames'][group] = label
             indices = [i for i, slot in enumerate(template['slots']) if slot['group'] == group]
             for offset, index in enumerate(indices):
