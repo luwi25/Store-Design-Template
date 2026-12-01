@@ -30,8 +30,12 @@ Both stores' Template #2 designs are included in the same Monday run:
     best-seller front and five ranked-category back rows, using only its own
     sales. Pesoplus Template #2 has no protected Christmas Bundles row.
 
-Home Express Template #3 Front and Back rank departments independently of
-Template #1/#2 and each other. Front group 7 shows the top six eligible products.
+Home Express Version 2 (Template #3) and Pesoplus Version 2 rank departments independently of
+the older designs. Within each Version 2 pair, category product ranks continue
+from Front to Back without repeats. Extra back categories start at their first
+product. Home Express Front group 7 independently shows the top six eligible
+products (overlap with category sections is allowed). Pesoplus keeps its store
+information panel unchanged and has no added best-seller section.
 
 Then public/ is rebuilt, the test suite runs, and the result is
 committed and pushed only if everything passes.
@@ -699,13 +703,25 @@ def apply_collection(repo, state, products_by_id, prefix, rows, front_key, back_
 
 
 def apply_home_template_3(repo, state, products_by_id, prefix, rows):
-    """Rank each landscape side independently; Front group 7 is a top-six showcase.
+    return apply_version_2_pair(repo, state, products_by_id, prefix, rows, 'home-express-basak')
 
-    Preserve typography/geometry, clear obsolete item overrides and empty any
-    positions not supported by this week's sales. Other template layouts are untouched.
+
+def apply_version_2_pair(repo, state, products_by_id, prefix, rows, store_id):
+    """Rank departments once and continue each product list from front to back.
+
+    Only Home Express Basak has an existing right-panel best-seller showcase.
+    Keep geometry and typography; do not consume category ranks for that showcase.
     """
-    specs = [('homeV2Front', 'home-v2-front', [5]*7+[6]),
-             ('homeV2Back', 'home-v2-back', [5]*10)]
+    if store_id == 'home-express-basak':
+        specs = [('homeV2Front', 'home-v2-front', [5]*7+[6]),
+                 ('homeV2Back', 'home-v2-back', [5]*10)]
+        featured_group = 7
+    elif store_id == 'pesoplus-mambaling':
+        specs = [('pesoV2Front', 'peso-v2-front', [5]*8),
+                 ('pesoV2Back', 'peso-v2-back', [5]*10)]
+        featured_group = None
+    else:
+        raise ValueError('Version 2 sales automation is limited to Basak and Mambaling.')
     # Validate both sides before changing either one.
     for key, template_id, counts in specs:
         template = state.get(key, {})
@@ -713,7 +729,7 @@ def apply_home_template_3(repo, state, products_by_id, prefix, rows):
         if (len(slots) != sum(counts) or
                 [sum(slot.get('group') == i for slot in slots) for i in range(len(counts))] != counts or
                 len(template.get('groupNames', [])) != len(counts)):
-            raise RuntimeError(f'Template #3 ({template_id}) is missing or has unexpected groups.')
+            raise RuntimeError(f'Version 2 ({template_id}) is missing or has unexpected groups.')
     unique = {}
     for row in rows:
         code = stock_key(row['stockno'])
@@ -722,17 +738,30 @@ def apply_home_template_3(repo, state, products_by_id, prefix, rows):
         if code not in unique or row['units'] > unique[code]['units']:
             unique[code] = row
     ranked = sorted(unique.values(), key=lambda row: (-row['units'], stock_key(row['stockno'])))
+    # Both layouts use five-product category rows. The back has additional
+    # categories after those shared with the front; those start at product one.
+    totals = defaultdict(float)
+    department_items = defaultdict(list)
+    for item in ranked:
+        totals[item['department']] += item['units']
+        department_items[item['department']].append(item)
+    departments = sorted(totals, key=lambda name: (-totals[name], name))
+    cursors = defaultdict(int)
     entries = []
-    for key, template_id, counts in specs:
+    for side, (key, template_id, counts) in enumerate(specs):
         template = state[key]
-        featured = 7 if key == 'homeV2Front' else None
-        assignments = assign_dynamic_departments(ranked, counts, {featured} if featured is not None else set())
+        featured = featured_group if side == 0 else None
+        category_rank = 0
         for group in range(len(counts)):
             if group == featured:
                 label, items = 'Best sellers', ranked[:counts[group]]
             else:
-                department, items = assignments.get(group, ('No sales this week', []))
-                label = DEPARTMENT_LABEL_OVERRIDES.get(department, department)
+                department = departments[category_rank] if category_rank < len(departments) else None
+                category_rank += 1
+                label = DEPARTMENT_LABEL_OVERRIDES.get(department, department) if department else 'No sales this week'
+                offset = cursors[department]
+                items = department_items[department][offset:offset+counts[group]]
+                cursors[department] += counts[group]
                 template['groupNames'][group] = label
             indices = [i for i, slot in enumerate(template['slots']) if slot['group'] == group]
             for offset, index in enumerate(indices):
@@ -744,7 +773,7 @@ def apply_home_template_3(repo, state, products_by_id, prefix, rows):
                     pid, status = upsert_product(repo, state, products_by_id, prefix,
                         item['stockno'], item['name'], item['retail_price'], item['image_url'], template_id)
                     replacement.update(productId=pid, details={'price': item['retail_price'] if item['retail_price'] is not None else 0})
-                    entries.append(('FRONT #3' if featured is not None else 'BACK #3', label, item['name'], item['units'], status))
+                    entries.append(('FRONT V2' if side == 0 else 'BACK V2', label, item['name'], item['units'], status))
                 template['slots'][index] = replacement
     return entries
 
@@ -873,6 +902,13 @@ def main():
                 all_entries += [(store_id, *entry) for entry in entries]
             else:
                 log(f'[{store_id}] no completed sales week; preserving Template #3.')
+
+        if store_id == 'pesoplus-mambaling':
+            if last_week.get('complete'):
+                entries = apply_version_2_pair(REPO, state, products_by_id, cfg['prefix'], rows, store_id)
+                all_entries += [(store_id, *entry) for entry in entries]
+            else:
+                log(f'[{store_id}] no completed sales week; preserving Version 2.')
 
         # Catalog identities and approved photos outlive weekly template placements.
         # Never delete a product merely because it dropped out of the sales ranking.

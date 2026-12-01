@@ -131,7 +131,7 @@ class LandscapeTemplate3Review(unittest.TestCase):
         state = json.loads((sync.REPO / 'defaults/project.json').read_text(encoding='utf-8'))['state']
         rows = [dict(stockno=f'T3-{d}-{i}', name=f'Product {d}-{i}', units=1000-d*30-i,
                      department=f'Dept {d}', category=f'Category {d}', retail_price=100+i,
-                     image_url='') for d in range(10) for i in range(7)]
+                     image_url='') for d in range(10) for i in range(12)]
         for key in ('homeV2Front', 'homeV2Back'):
             for slot in state[key]['slots']:
                 slot.update(textSizes={'name':120}, image='old-photo', details={'name':'Old item'}, discountPercent=20)
@@ -155,11 +155,12 @@ class LandscapeTemplate3Review(unittest.TestCase):
             self.assertEqual(state[key]['groupNames'][:groups], [f'Dept {i}' for i in range(groups)])
             for group in range(groups):
                 slots = [s for s in state[key]['slots'] if s['group']==group]
-                self.assertEqual([s['productId'] for s in slots], [f'T3-{group}-{i}' for i in range(5)])
+                start = 5 if key == 'homeV2Back' and group < 7 else 0
+                self.assertEqual([s['productId'] for s in slots], [f'T3-{group}-{i}' for i in range(start,start+5)])
                 for i, slot in enumerate(slots):
                     self.assertEqual(slot['textSizes'], {'name':120})
                     self.assertNotIn('image', slot)
-                    self.assertEqual(slot['details'], {'price':100+i})
+                    self.assertEqual(slot['details'], {'price':100+start+i})
                     self.assertEqual(slot['discountPercent'],0)
         featured = state['homeV2Front']['slots'][35:]
         self.assertEqual([s['productId'] for s in featured], [f'T3-0-{i}' for i in range(6)])
@@ -173,9 +174,17 @@ class LandscapeTemplate3Review(unittest.TestCase):
             self.apply(state, rows[:size])
             for key in ('homeV2Front', 'homeV2Back'):
                 slots = state[key]['slots']
-                self.assertEqual(sum(s['productId'] is not None for s in slots),size*(2 if key=='homeV2Front' else 1))
+                self.assertEqual(sum(s['productId'] is not None for s in slots),size*(2 if key=='homeV2Front' else 0))
                 self.assertTrue(all('image' not in s and s['discountPercent']==0 for s in slots))
                 self.assertTrue(all(s['textSizes']=={'name':120} for s in slots))
+
+    def test_partial_back_category_uses_remaining_products_without_wraparound(self):
+        state, rows = self.scenario()
+        self.apply(state, rows[:7])
+        front=[s['productId'] for s in state['homeV2Front']['slots'] if s['group']==0]
+        back=[s['productId'] for s in state['homeV2Back']['slots'] if s['group']==0]
+        self.assertEqual(front,[f'T3-0-{i}' for i in range(5)])
+        self.assertEqual(back,['T3-0-5','T3-0-6',None,None,None])
 
     def test_invalid_back_aborts_before_front_changes(self):
         state, rows = self.scenario()
@@ -184,6 +193,30 @@ class LandscapeTemplate3Review(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, 'unexpected groups'):
             self.apply(state, rows)
         self.assertEqual(state, before)
+
+
+    def test_pesoplus_continues_categories_without_adding_best_sellers(self):
+        state, rows = self.scenario()
+        before = copy.deepcopy(state)
+        with patch.object(sync, 'upsert_product', side_effect=lambda repo, state, products, prefix, code, *args: (code, 'matched')) as upsert:
+            entries = sync.apply_version_2_pair(sync.REPO, state, {}, 'sales-ppm', rows, 'pesoplus-mambaling')
+        self.assertEqual(len(entries),90)
+        self.assertTrue(all(c.args[3]=='sales-ppm' for c in upsert.call_args_list))
+        for key, count in [('pesoV2Front',8),('pesoV2Back',10)]:
+            for group in range(count):
+                start=5 if key=='pesoV2Back' and group<8 else 0
+                self.assertEqual([slot['productId'] for slot in state[key]['slots'] if slot['group']==group],
+                                 [f'T3-{group}-{i}' for i in range(start,start+5)])
+        for key in before:
+            if key not in ('pesoV2Front','pesoV2Back'):
+                self.assertEqual(state[key],before[key],key)
+
+    def test_other_stores_cannot_enter_version_2_sync(self):
+        state, rows = self.scenario()
+        before=copy.deepcopy(state)
+        with self.assertRaises(ValueError):
+            sync.apply_version_2_pair(sync.REPO,state,{},'sales-alt',rows,'alkeia-talamban')
+        self.assertEqual(state,before)
 
 
 class ManualScopeReview(unittest.TestCase):
