@@ -41,6 +41,7 @@ async function alkeiaV2FrontCanvas({width=3508,height=2480}={}){
   for(let column=0;column<5;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
    const b=alkeiaV2FrontCard(index),large=groupIndex>=5;
+   clearVersion2ProductArtwork(ctx,b,index,slots,alkeiaV2FrontCard,alkeiaV2FrontGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
    ctx.fillStyle='#ffdc00';roundRect(ctx,b.x+16,b.y+b.h-(large?95:20),b.w-32,large?80:10,large?40:5);ctx.fill();

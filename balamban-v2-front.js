@@ -39,6 +39,7 @@ async function balambanV2FrontCanvas({width=3508,height=2480}={}){
   for(let column=0;column<indices.length;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
    const b=balambanV2FrontCard(index),large=groupIndex>=4;
+   clearVersion2ProductArtwork(ctx,b,index,slots,balambanV2FrontCard,balambanV2FrontGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 

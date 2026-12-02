@@ -39,6 +39,7 @@ async function ginseyV2FrontCanvas({width=3508,height=2480}={}){
   for(let column=0;column<3;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
    const b={x:(group.panel?[1240,1600,1958]:[70,429,788])[column],y:group.y,w:318,h:group.h};
+   clearVersion2ProductArtwork(ctx,b,index,slots,ginseyV2FrontCard,ginseyV2FrontGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 

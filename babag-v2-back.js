@@ -39,6 +39,7 @@ async function babagV2BackCanvas({width=3508,height=2480}={}){
   for(let column=0;column<indices.length;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
    const b=babagV2BackCard(index),large=false;
+   clearVersion2ProductArtwork(ctx,b,index,slots,babagV2BackCard,babagV2BackGroups,null);
    ctx.save();roundRect(ctx,b.x-3,b.y-8,b.w+6,b.h+16,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x-3,b.y-8,b.w+6,b.h+16);
 

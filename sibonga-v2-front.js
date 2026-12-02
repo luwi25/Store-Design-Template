@@ -41,6 +41,7 @@ async function sibongaV2FrontCanvas({width=3508,height=2480}={}){
    const b=sibongaV2FrontCard(index),large=false;
    const seed=sibongaV2FrontSeeds[index];
    if(product&&seed&&slot.productId===(state.catalogAliases?.[seed.id]||seed.id)&&product.name===seed.name&&Number(product.price)===Number(seed.price)&&!slot.image&&!product.image&&!slot.discountPercent&&textScale('name',slot)===1&&textScale('sale',slot)===1)continue;
+   clearVersion2ProductArtwork(ctx,b,index,slots,sibongaV2FrontCard,sibongaV2FrontGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 

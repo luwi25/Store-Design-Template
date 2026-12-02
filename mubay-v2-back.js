@@ -41,6 +41,7 @@ async function mubayV2BackCanvas({width=3508,height=2480}={}){
    const b=mubayV2BackCard(index),large=false;
    const seed=mubayV2BackSeeds[index];
    if(product&&seed&&slot.productId===(state.catalogAliases?.[seed.id]||seed.id)&&product.name===seed.name&&Number(product.price)===Number(seed.price)&&!slot.image&&!product.image&&!slot.discountPercent&&textScale('name',slot)===1&&textScale('sale',slot)===1)continue;
+   clearVersion2ProductArtwork(ctx,b,index,slots,mubayV2BackCard,mubayV2BackGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 

@@ -3625,6 +3625,7 @@ async function alkeiaV2BackCanvas({width=3508,height=2480}={}){
   for(let column=0;column<5;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
    const b={x:[30,256,482,704,930][column]+group.panel*1172,y:group.y,w:213,h:group.h};
+   clearVersion2ProductArtwork(ctx,b,index,slots,alkeiaV2BackCard,alkeiaV2BackGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
    ctx.fillStyle='#ffdc00';roundRect(ctx,b.x+16,b.y+b.h-20,b.w-32,10,5);ctx.fill();
@@ -3719,6 +3720,7 @@ async function alkeiaV2FrontCanvas({width=3508,height=2480}={}){
   for(let column=0;column<5;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
    const b=alkeiaV2FrontCard(index),large=groupIndex>=5;
+   clearVersion2ProductArtwork(ctx,b,index,slots,alkeiaV2FrontCard,alkeiaV2FrontGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
    ctx.fillStyle='#ffdc00';roundRect(ctx,b.x+16,b.y+b.h-(large?95:20),b.w-32,large?80:10,large?40:5);ctx.fill();
@@ -3814,6 +3816,7 @@ async function homeV2FrontCanvas({width=3508,height=2480}={}){
   for(let column=0;column<indices.length;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
    const b=homeV2FrontCard(index),large=groupIndex>=5;
+   clearVersion2ProductArtwork(ctx,b,index,slots,homeV2FrontCard,homeV2FrontGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -3908,6 +3911,7 @@ async function homeV2BackCanvas({width=3508,height=2480}={}){
   for(let column=0;column<5;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
    const b={x:[40,263,485,707,927][column]+group.panel*1172,y:group.y,w:200,h:group.h};
+   clearVersion2ProductArtwork(ctx,b,index,slots,homeV2BackCard,homeV2BackGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -4002,6 +4006,7 @@ async function bestcoV2FrontCanvas({width=3508,height=2480}={}){
   for(let column=0;column<indices.length;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
    const b=bestcoV2FrontCard(index),large=groupIndex>=5;
+   clearVersion2ProductArtwork(ctx,b,index,slots,bestcoV2FrontCard,bestcoV2FrontGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -4096,6 +4101,7 @@ async function bestcoV2BackCanvas({width=3508,height=2480}={}){
   for(let column=0;column<5;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
    const b={x:(group.panel?[1194,1423,1653,1877,2104]:[49,267,485,702,917])[column],y:group.y,w:group.panel?202:198,h:group.h};
+   clearVersion2ProductArtwork(ctx,b,index,slots,bestcoV2BackCard,bestcoV2BackGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -4189,6 +4195,7 @@ async function ginseyV2FrontCanvas({width=3508,height=2480}={}){
   for(let column=0;column<3;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
    const b={x:(group.panel?[1240,1600,1958]:[70,429,788])[column],y:group.y,w:318,h:group.h};
+   clearVersion2ProductArtwork(ctx,b,index,slots,ginseyV2FrontCard,ginseyV2FrontGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -4282,6 +4289,7 @@ async function welmartV2FrontCanvas({width=3508,height=2480}={}){
   for(let column=0;column<indices.length;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
    const b=welmartV2FrontCard(index),large=groupIndex>=5&&groupIndex<=7;
+   clearVersion2ProductArtwork(ctx,b,index,slots,welmartV2FrontCard,welmartV2FrontGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -4368,6 +4376,7 @@ async function welmartV2BackCanvas({width=3508,height=2480}={}){
   for(let column=0;column<5;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
    const b={x:(group.panel?[1217,1440,1663,1884,2105]:[47,270,491,712,934])[column],y:group.y,w:196,h:group.h};
+   clearVersion2ProductArtwork(ctx,b,index,slots,welmartV2BackCard,welmartV2BackGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -4463,6 +4472,7 @@ async function unicoV2FrontCanvas({width=3508,height=2480}={}){
    const b=unicoV2FrontCard(index),large=false;
    const seed=unicoV2FrontSeeds[index];
    if(product&&seed&&slot.productId===(state.catalogAliases?.[seed.id]||seed.id)&&product.name===seed.name&&Number(product.price)===Number(seed.price)&&!slot.image&&!product.image&&!slot.discountPercent&&!slot.name&&!slot.price&&textScale('name',slot)===1&&textScale('sale',slot)===1)continue;
+   clearVersion2ProductArtwork(ctx,b,index,slots,unicoV2FrontCard,unicoV2FrontGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -4558,6 +4568,7 @@ async function ginseyV2BackCanvas({width=3508,height=2480}={}){
   for(let column=0;column<5;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
    const b=ginseyV2BackCard(index);
+   clearVersion2ProductArtwork(ctx,b,index,slots,ginseyV2BackCard,ginseyV2BackGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -4651,6 +4662,7 @@ async function oneplusV2FrontCanvas({width=3508,height=2480}={}){
   for(let column=0;column<indices.length;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
    const b=oneplusV2FrontCard(index),large=groupIndex>=5&&groupIndex<=7;
+   clearVersion2ProductArtwork(ctx,b,index,slots,oneplusV2FrontCard,oneplusV2FrontGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -4741,6 +4753,7 @@ async function oneplusV2BackCanvas({width=3508,height=2480}={}){
   for(let column=0;column<indices.length;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
    const b=oneplusV2BackCard(index),large=false;
+   clearVersion2ProductArtwork(ctx,b,index,slots,oneplusV2BackCard,oneplusV2BackGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -4831,6 +4844,7 @@ async function kazumiV2FrontCanvas({width=3508,height=2480}={}){
   for(let column=0;column<indices.length;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
    const b=kazumiV2FrontCard(index),large=groupIndex>=5&&groupIndex<=7;
+   clearVersion2ProductArtwork(ctx,b,index,slots,kazumiV2FrontCard,kazumiV2FrontGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -4917,6 +4931,7 @@ async function kazumiV2BackCanvas({width=3508,height=2480}={}){
   for(let column=0;column<indices.length;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
    const b=kazumiV2BackCard(index),large=false;
+   clearVersion2ProductArtwork(ctx,b,index,slots,kazumiV2BackCard,kazumiV2BackGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -5003,6 +5018,7 @@ async function tisaV2BackCanvas({width=3508,height=2480}={}){
   for(let column=0;column<indices.length;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
    const b=tisaV2BackCard(index),large=false;
+   clearVersion2ProductArtwork(ctx,b,index,slots,tisaV2BackCard,tisaV2BackGroups,null);
    ctx.save();roundRect(ctx,b.x-3,b.y-8,b.w+6,b.h+16,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x-3,b.y-8,b.w+6,b.h+16);
 
@@ -5093,6 +5109,7 @@ async function tisaV2FrontCanvas({width=3508,height=2480}={}){
   for(let column=0;column<indices.length;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
    const b=tisaV2FrontCard(index),large=groupIndex>=5;
+   clearVersion2ProductArtwork(ctx,b,index,slots,tisaV2FrontCard,tisaV2FrontGroups,null);
    ctx.save();roundRect(ctx,b.x-3,b.y-8,b.w+6,b.h+16,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x-3,b.y-8,b.w+6,b.h+16);
 
@@ -5183,6 +5200,7 @@ async function ubestV2BackCanvas({width=3508,height=2480}={}){
   for(let column=0;column<indices.length;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
    const b=ubestV2BackCard(index),large=false;
+   clearVersion2ProductArtwork(ctx,b,index,slots,ubestV2BackCard,ubestV2BackGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -5273,6 +5291,7 @@ async function ubestV2FrontCanvas({width=3508,height=2480}={}){
   for(let column=0;column<indices.length;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
    const b=ubestV2FrontCard(index),large=groupIndex>=5;
+   clearVersion2ProductArtwork(ctx,b,index,slots,ubestV2FrontCard,ubestV2FrontGroups,null);
    ctx.save();roundRect(ctx,b.x-10,b.y-8,b.w+20,b.h+20,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x-10,b.y-8,b.w+20,b.h+20);
 
@@ -5364,6 +5383,7 @@ async function pesoV2FrontCanvas({width=3508,height=2480}={}){
   for(let column=0;column<indices.length;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
    const b=pesoV2FrontCard(index),large=false;
+   clearVersion2ProductArtwork(ctx,b,index,slots,pesoV2FrontCard,pesoV2FrontGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -5455,6 +5475,7 @@ async function pesoV2BackCanvas({width=3508,height=2480}={}){
   for(let column=0;column<indices.length;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
    const b=pesoV2BackCard(index),large=false;
+   clearVersion2ProductArtwork(ctx,b,index,slots,pesoV2BackCard,pesoV2BackGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -5545,6 +5566,7 @@ async function babagV2FrontCanvas({width=3508,height=2480}={}){
   for(let column=0;column<indices.length;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
    const b=babagV2FrontCard(index),large=groupIndex>=5;
+   clearVersion2ProductArtwork(ctx,b,index,slots,babagV2FrontCard,babagV2FrontGroups,null);
    ctx.save();roundRect(ctx,b.x-3,b.y-8,b.w+6,b.h+16,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x-3,b.y-8,b.w+6,b.h+16);
 
@@ -5635,6 +5657,7 @@ async function babagV2BackCanvas({width=3508,height=2480}={}){
   for(let column=0;column<indices.length;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
    const b=babagV2BackCard(index),large=false;
+   clearVersion2ProductArtwork(ctx,b,index,slots,babagV2BackCard,babagV2BackGroups,null);
    ctx.save();roundRect(ctx,b.x-3,b.y-8,b.w+6,b.h+16,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x-3,b.y-8,b.w+6,b.h+16);
 
@@ -5725,6 +5748,7 @@ async function carmenV2BackCanvas({width=3508,height=2480}={}){
   for(let column=0;column<indices.length;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
    const b=carmenV2BackCard(index),large=false;
+   clearVersion2ProductArtwork(ctx,b,index,slots,carmenV2BackCard,carmenV2BackGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -5815,6 +5839,7 @@ async function carmenV2FrontCanvas({width=3508,height=2480}={}){
   for(let column=0;column<indices.length;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
    const b=carmenV2FrontCard(index),large=groupIndex>=5;
+   clearVersion2ProductArtwork(ctx,b,index,slots,carmenV2FrontCard,carmenV2FrontGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -5905,6 +5930,7 @@ async function pinamV2FrontCanvas({width=3508,height=2480}={}){
   for(let column=0;column<indices.length;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
    const b=pinamV2FrontCard(index),large=groupIndex>=4;
+   clearVersion2ProductArtwork(ctx,b,index,slots,pinamV2FrontCard,pinamV2FrontGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -5995,6 +6021,7 @@ async function pinamV2BackCanvas({width=3508,height=2480}={}){
   for(let column=0;column<indices.length;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
    const b=pinamV2BackCard(index),large=false;
+   clearVersion2ProductArtwork(ctx,b,index,slots,pinamV2BackCard,pinamV2BackGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -6092,6 +6119,7 @@ async function danaoV2BackCanvas({width=3508,height=2480}={}){
   for(let column=0;column<indices.length;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
    const b=danaoV2BackCard(index),large=false;
+   clearVersion2ProductArtwork(ctx,b,index,slots,danaoV2BackCard,danaoV2BackGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -6182,6 +6210,7 @@ async function danaoV2FrontCanvas({width=3508,height=2480}={}){
   for(let column=0;column<indices.length;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
    const b=danaoV2FrontCard(index),large=groupIndex>=4;
+   clearVersion2ProductArtwork(ctx,b,index,slots,danaoV2FrontCard,danaoV2FrontGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -6272,6 +6301,7 @@ async function balambanV2BackCanvas({width=3508,height=2480}={}){
   for(let column=0;column<indices.length;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
    const b=balambanV2BackCard(index),large=false;
+   clearVersion2ProductArtwork(ctx,b,index,slots,balambanV2BackCard,balambanV2BackGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -6362,6 +6392,7 @@ async function balambanV2FrontCanvas({width=3508,height=2480}={}){
   for(let column=0;column<indices.length;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
    const b=balambanV2FrontCard(index),large=groupIndex>=4;
+   clearVersion2ProductArtwork(ctx,b,index,slots,balambanV2FrontCard,balambanV2FrontGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -6452,6 +6483,7 @@ async function catmonV2BackCanvas({width=3508,height=2480}={}){
   for(let column=0;column<indices.length;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
    const b=catmonV2BackCard(index),large=false;
+   clearVersion2ProductArtwork(ctx,b,index,slots,catmonV2BackCard,catmonV2BackGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -6542,6 +6574,7 @@ async function catmonV2FrontCanvas({width=3508,height=2480}={}){
   for(let column=0;column<indices.length;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
    const b=catmonV2FrontCard(index),large=groupIndex>=4;
+   clearVersion2ProductArtwork(ctx,b,index,slots,catmonV2FrontCard,catmonV2FrontGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -6632,6 +6665,7 @@ async function oponV2BackCanvas({width=3508,height=2480}={}){
   for(let column=0;column<indices.length;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
    const b=oponV2BackCard(index),large=false;
+   clearVersion2ProductArtwork(ctx,b,index,slots,oponV2BackCard,oponV2BackGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -6722,6 +6756,7 @@ async function oponV2FrontCanvas({width=3508,height=2480}={}){
   for(let column=0;column<indices.length;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
    const b=oponV2FrontCard(index),large=groupIndex>=5;
+   clearVersion2ProductArtwork(ctx,b,index,slots,oponV2FrontCard,oponV2FrontGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -6814,6 +6849,7 @@ async function talisayV2BackCanvas({width=3508,height=2480}={}){
    const b=talisayV2BackCard(index),large=false;
    const seed=talisayV2BackSeeds[index];
    if(product&&seed&&slot.productId===(state.catalogAliases?.[seed.id]||seed.id)&&product.name===seed.name&&Number(product.price)===Number(seed.price)&&!slot.image&&!product.image&&!slot.discountPercent&&textScale('name',slot)===1&&textScale('sale',slot)===1)continue;
+   clearVersion2ProductArtwork(ctx,b,index,slots,talisayV2BackCard,talisayV2BackGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -6906,6 +6942,7 @@ async function tayudV2BackCanvas({width=3508,height=2480}={}){
    const b=tayudV2BackCard(index),large=false;
    const seed=tayudV2BackSeeds[index];
    if(product&&seed&&slot.productId===(state.catalogAliases?.[seed.id]||seed.id)&&product.name===seed.name&&Number(product.price)===Number(seed.price)&&!slot.image&&!product.image&&!slot.discountPercent&&textScale('name',slot)===1&&textScale('sale',slot)===1)continue;
+   clearVersion2ProductArtwork(ctx,b,index,slots,tayudV2BackCard,tayudV2BackGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -6998,6 +7035,7 @@ async function tayudV2FrontCanvas({width=3508,height=2480}={}){
    const b=tayudV2FrontCard(index),large=groupIndex>=5;
    const seed=tayudV2FrontSeeds[index];
    if(product&&seed&&slot.productId===(state.catalogAliases?.[seed.id]||seed.id)&&product.name===seed.name&&Number(product.price)===Number(seed.price)&&!slot.image&&!product.image&&!slot.discountPercent&&textScale('name',slot)===1&&textScale('sale',slot)===1)continue;
+   clearVersion2ProductArtwork(ctx,b,index,slots,tayudV2FrontCard,tayudV2FrontGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -7090,6 +7128,7 @@ async function carcarV2BackCanvas({width=3508,height=2480}={}){
    const b=carcarV2BackCard(index),large=false;
    const seed=carcarV2BackSeeds[index];
    if(product&&seed&&slot.productId===(state.catalogAliases?.[seed.id]||seed.id)&&product.name===seed.name&&Number(product.price)===Number(seed.price)&&!slot.image&&!product.image&&!slot.discountPercent&&textScale('name',slot)===1&&textScale('sale',slot)===1)continue;
+   clearVersion2ProductArtwork(ctx,b,index,slots,carcarV2BackCard,carcarV2BackGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -7182,6 +7221,7 @@ async function carcarV2FrontCanvas({width=3508,height=2480}={}){
    const b=carcarV2FrontCard(index),large=groupIndex>=5;
    const seed=carcarV2FrontSeeds[index];
    if(product&&seed&&slot.productId===(state.catalogAliases?.[seed.id]||seed.id)&&product.name===seed.name&&Number(product.price)===Number(seed.price)&&!slot.image&&!product.image&&!slot.discountPercent&&textScale('name',slot)===1&&textScale('sale',slot)===1)continue;
+   clearVersion2ProductArtwork(ctx,b,index,slots,carcarV2FrontCard,carcarV2FrontGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -7274,6 +7314,7 @@ async function sheldonV2BackCanvas({width=3508,height=2480}={}){
    const b=sheldonV2BackCard(index),large=false;
    const seed=sheldonV2BackSeeds[index];
    if(product&&seed&&slot.productId===(state.catalogAliases?.[seed.id]||seed.id)&&product.name===seed.name&&Number(product.price)===Number(seed.price)&&!slot.image&&!product.image&&!slot.discountPercent&&textScale('name',slot)===1&&textScale('sale',slot)===1)continue;
+   clearVersion2ProductArtwork(ctx,b,index,slots,sheldonV2BackCard,sheldonV2BackGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -7366,6 +7407,7 @@ async function sheldonV2FrontCanvas({width=3508,height=2480}={}){
    const b=sheldonV2FrontCard(index),large=groupIndex>=4;
    const seed=sheldonV2FrontSeeds[index];
    if(product&&seed&&slot.productId===(state.catalogAliases?.[seed.id]||seed.id)&&product.name===seed.name&&Number(product.price)===Number(seed.price)&&!slot.image&&!product.image&&!slot.discountPercent&&textScale('name',slot)===1&&textScale('sale',slot)===1)continue;
+   clearVersion2ProductArtwork(ctx,b,index,slots,sheldonV2FrontCard,sheldonV2FrontGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -7458,6 +7500,7 @@ async function alphaV2BackCanvas({width=3508,height=2480}={}){
    const b=alphaV2BackCard(index),large=false;
    const seed=alphaV2BackSeeds[index];
    if(product&&seed&&slot.productId===(state.catalogAliases?.[seed.id]||seed.id)&&product.name===seed.name&&Number(product.price)===Number(seed.price)&&!slot.image&&!product.image&&!slot.discountPercent&&textScale('name',slot)===1&&textScale('sale',slot)===1)continue;
+   clearVersion2ProductArtwork(ctx,b,index,slots,alphaV2BackCard,alphaV2BackGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -7550,6 +7593,7 @@ async function alphaV2FrontCanvas({width=3508,height=2480}={}){
    const b=alphaV2FrontCard(index),large=groupIndex>=5;
    const seed=alphaV2FrontSeeds[index];
    if(product&&seed&&slot.productId===(state.catalogAliases?.[seed.id]||seed.id)&&product.name===seed.name&&Number(product.price)===Number(seed.price)&&!slot.image&&!product.image&&!slot.discountPercent&&textScale('name',slot)===1&&textScale('sale',slot)===1)continue;
+   clearVersion2ProductArtwork(ctx,b,index,slots,alphaV2FrontCard,alphaV2FrontGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -7642,6 +7686,7 @@ async function atomiV2BackCanvas({width=3508,height=2480}={}){
    const b=atomiV2BackCard(index),large=false;
    const seed=atomiV2BackSeeds[index];
    if(product&&seed&&slot.productId===(state.catalogAliases?.[seed.id]||seed.id)&&product.name===seed.name&&Number(product.price)===Number(seed.price)&&!slot.image&&!product.image&&!slot.discountPercent&&textScale('name',slot)===1&&textScale('sale',slot)===1)continue;
+   clearVersion2ProductArtwork(ctx,b,index,slots,atomiV2BackCard,atomiV2BackGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -7734,6 +7779,7 @@ async function atomiV2FrontCanvas({width=3508,height=2480}={}){
    const b=atomiV2FrontCard(index),large=groupIndex>=4;
    const seed=atomiV2FrontSeeds[index];
    if(product&&seed&&slot.productId===(state.catalogAliases?.[seed.id]||seed.id)&&product.name===seed.name&&Number(product.price)===Number(seed.price)&&!slot.image&&!product.image&&!slot.discountPercent&&textScale('name',slot)===1&&textScale('sale',slot)===1)continue;
+   clearVersion2ProductArtwork(ctx,b,index,slots,atomiV2FrontCard,atomiV2FrontGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -7826,6 +7872,7 @@ async function bogoV2BackCanvas({width=3508,height=2480}={}){
    const b=bogoV2BackCard(index),large=false;
    const seed=bogoV2BackSeeds[index];
    if(product&&seed&&slot.productId===(state.catalogAliases?.[seed.id]||seed.id)&&product.name===seed.name&&Number(product.price)===Number(seed.price)&&!slot.image&&!product.image&&!slot.discountPercent&&textScale('name',slot)===1&&textScale('sale',slot)===1)continue;
+   clearVersion2ProductArtwork(ctx,b,index,slots,bogoV2BackCard,bogoV2BackGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -7918,6 +7965,7 @@ async function bogoV2FrontCanvas({width=3508,height=2480}={}){
    const b=bogoV2FrontCard(index),large=groupIndex>=4;
    const seed=bogoV2FrontSeeds[index];
    if(product&&seed&&slot.productId===(state.catalogAliases?.[seed.id]||seed.id)&&product.name===seed.name&&Number(product.price)===Number(seed.price)&&!slot.image&&!product.image&&!slot.discountPercent&&textScale('name',slot)===1&&textScale('sale',slot)===1)continue;
+   clearVersion2ProductArtwork(ctx,b,index,slots,bogoV2FrontCard,bogoV2FrontGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -8010,6 +8058,7 @@ async function albalV2BackCanvas({width=3508,height=2480}={}){
    const b=albalV2BackCard(index),large=false;
    const seed=albalV2BackSeeds[index];
    if(product&&seed&&slot.productId===(state.catalogAliases?.[seed.id]||seed.id)&&product.name===seed.name&&Number(product.price)===Number(seed.price)&&!slot.image&&!product.image&&!slot.discountPercent&&textScale('name',slot)===1&&textScale('sale',slot)===1)continue;
+   clearVersion2ProductArtwork(ctx,b,index,slots,albalV2BackCard,albalV2BackGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff8e5';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -8102,6 +8151,7 @@ async function albalV2FrontCanvas({width=3508,height=2480}={}){
    const b=albalV2FrontCard(index),large=groupIndex>=4;
    const seed=albalV2FrontSeeds[index];
    if(product&&seed&&slot.productId===(state.catalogAliases?.[seed.id]||seed.id)&&product.name===seed.name&&Number(product.price)===Number(seed.price)&&!slot.image&&!product.image&&!slot.discountPercent&&textScale('name',slot)===1&&textScale('sale',slot)===1)continue;
+   clearVersion2ProductArtwork(ctx,b,index,slots,albalV2FrontCard,albalV2FrontGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff8e5';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -8194,6 +8244,7 @@ async function sibongaV2FrontCanvas({width=3508,height=2480}={}){
    const b=sibongaV2FrontCard(index),large=false;
    const seed=sibongaV2FrontSeeds[index];
    if(product&&seed&&slot.productId===(state.catalogAliases?.[seed.id]||seed.id)&&product.name===seed.name&&Number(product.price)===Number(seed.price)&&!slot.image&&!product.image&&!slot.discountPercent&&textScale('name',slot)===1&&textScale('sale',slot)===1)continue;
+   clearVersion2ProductArtwork(ctx,b,index,slots,sibongaV2FrontCard,sibongaV2FrontGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -8286,6 +8337,7 @@ async function sibongaV2BackCanvas({width=3508,height=2480}={}){
    const b=sibongaV2BackCard(index),large=groupIndex>=4;
    const seed=sibongaV2BackSeeds[index];
    if(product&&seed&&slot.productId===(state.catalogAliases?.[seed.id]||seed.id)&&product.name===seed.name&&Number(product.price)===Number(seed.price)&&!slot.image&&!product.image&&!slot.discountPercent&&textScale('name',slot)===1&&textScale('sale',slot)===1)continue;
+   clearVersion2ProductArtwork(ctx,b,index,slots,sibongaV2BackCard,sibongaV2BackGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -8390,6 +8442,7 @@ async function westerV2BackCanvas({width=3508,height=2480}={}){
    const b=westerV2BackCard(index),large=false;
    const seed=westerV2BackSeeds[index];
    if(product&&seed&&slot.productId===(state.catalogAliases?.[seed.id]||seed.id)&&product.name===seed.name&&Number(product.price)===Number(seed.price)&&!slot.image&&!product.image&&!slot.discountPercent&&textScale('name',slot)===1&&textScale('sale',slot)===1)continue;
+   clearVersion2ProductArtwork(ctx,b,index,slots,westerV2BackCard,westerV2BackGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -8482,6 +8535,7 @@ async function westerV2FrontCanvas({width=3508,height=2480}={}){
    const b=westerV2FrontCard(index),large=true;
    const seed=westerV2FrontSeeds[index];
    if(product&&seed&&slot.productId===(state.catalogAliases?.[seed.id]||seed.id)&&product.name===seed.name&&Number(product.price)===Number(seed.price)&&!slot.image&&!product.image&&!slot.discountPercent&&textScale('name',slot)===1&&textScale('sale',slot)===1)continue;
+   clearVersion2ProductArtwork(ctx,b,index,slots,westerV2FrontCard,westerV2FrontGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -8574,6 +8628,7 @@ async function wilstarV2BackCanvas({width=3508,height=2480}={}){
    const b=wilstarV2BackCard(index),large=false;
    const seed=wilstarV2BackSeeds[index];
    if(product&&seed&&slot.productId===(state.catalogAliases?.[seed.id]||seed.id)&&product.name===seed.name&&Number(product.price)===Number(seed.price)&&!slot.image&&!product.image&&!slot.discountPercent&&textScale('name',slot)===1&&textScale('sale',slot)===1)continue;
+   clearVersion2ProductArtwork(ctx,b,index,slots,wilstarV2BackCard,wilstarV2BackGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -8666,6 +8721,7 @@ async function wilstarV2FrontCanvas({width=3508,height=2480}={}){
    const b=wilstarV2FrontCard(index),large=true;
    const seed=wilstarV2FrontSeeds[index];
    if(product&&seed&&slot.productId===(state.catalogAliases?.[seed.id]||seed.id)&&product.name===seed.name&&Number(product.price)===Number(seed.price)&&!slot.image&&!product.image&&!slot.discountPercent&&textScale('name',slot)===1&&textScale('sale',slot)===1)continue;
+   clearVersion2ProductArtwork(ctx,b,index,slots,wilstarV2FrontCard,wilstarV2FrontGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -8758,6 +8814,7 @@ async function dauisV2BackCanvas({width=3508,height=2480}={}){
    const b=dauisV2BackCard(index),large=false;
    const seed=dauisV2BackSeeds[index];
    if(product&&seed&&slot.productId===(state.catalogAliases?.[seed.id]||seed.id)&&product.name===seed.name&&Number(product.price)===Number(seed.price)&&!slot.image&&!product.image&&!slot.discountPercent&&textScale('name',slot)===1&&textScale('sale',slot)===1)continue;
+   clearVersion2ProductArtwork(ctx,b,index,slots,dauisV2BackCard,dauisV2BackGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -8850,6 +8907,7 @@ async function dauisV2FrontCanvas({width=3508,height=2480}={}){
    const b=dauisV2FrontCard(index),large=groupIndex>=4;
    const seed=dauisV2FrontSeeds[index];
    if(product&&seed&&slot.productId===(state.catalogAliases?.[seed.id]||seed.id)&&product.name===seed.name&&Number(product.price)===Number(seed.price)&&!slot.image&&!product.image&&!slot.discountPercent&&textScale('name',slot)===1&&textScale('sale',slot)===1)continue;
+   clearVersion2ProductArtwork(ctx,b,index,slots,dauisV2FrontCard,dauisV2FrontGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -8942,6 +9000,7 @@ async function mollyV2BackCanvas({width=3508,height=2480}={}){
    const b=mollyV2BackCard(index),large=false;
    const seed=mollyV2BackSeeds[index];
    if(product&&seed&&slot.productId===(state.catalogAliases?.[seed.id]||seed.id)&&product.name===seed.name&&Number(product.price)===Number(seed.price)&&!slot.image&&!product.image&&!slot.discountPercent&&textScale('name',slot)===1&&textScale('sale',slot)===1)continue;
+   clearVersion2ProductArtwork(ctx,b,index,slots,mollyV2BackCard,mollyV2BackGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -9034,6 +9093,7 @@ async function mollyV2FrontCanvas({width=3508,height=2480}={}){
    const b=mollyV2FrontCard(index),large=groupIndex>=4;
    const seed=mollyV2FrontSeeds[index];
    if(product&&seed&&slot.productId===(state.catalogAliases?.[seed.id]||seed.id)&&product.name===seed.name&&Number(product.price)===Number(seed.price)&&!slot.image&&!product.image&&!slot.discountPercent&&textScale('name',slot)===1&&textScale('sale',slot)===1)continue;
+   clearVersion2ProductArtwork(ctx,b,index,slots,mollyV2FrontCard,mollyV2FrontGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -9126,6 +9186,7 @@ async function amikkaV2BackCanvas({width=3508,height=2480}={}){
    const b=amikkaV2BackCard(index),large=false;
    const seed=amikkaV2BackSeeds[index];
    if(product&&seed&&slot.productId===(state.catalogAliases?.[seed.id]||seed.id)&&product.name===seed.name&&Number(product.price)===Number(seed.price)&&!slot.image&&!product.image&&!slot.discountPercent&&textScale('name',slot)===1&&textScale('sale',slot)===1)continue;
+   clearVersion2ProductArtwork(ctx,b,index,slots,amikkaV2BackCard,amikkaV2BackGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -9218,6 +9279,7 @@ async function amikkaV2FrontCanvas({width=3508,height=2480}={}){
    const b=amikkaV2FrontCard(index),large=groupIndex>=4;
    const seed=amikkaV2FrontSeeds[index];
    if(product&&seed&&slot.productId===(state.catalogAliases?.[seed.id]||seed.id)&&product.name===seed.name&&Number(product.price)===Number(seed.price)&&!slot.image&&!product.image&&!slot.discountPercent&&textScale('name',slot)===1&&textScale('sale',slot)===1)continue;
+   clearVersion2ProductArtwork(ctx,b,index,slots,amikkaV2FrontCard,amikkaV2FrontGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -9310,6 +9372,7 @@ async function ktalibonV2BackCanvas({width=3508,height=2480}={}){
    const b=ktalibonV2BackCard(index),large=false;
    const seed=ktalibonV2BackSeeds[index];
    if(product&&seed&&slot.productId===(state.catalogAliases?.[seed.id]||seed.id)&&product.name===seed.name&&Number(product.price)===Number(seed.price)&&!slot.image&&!product.image&&!slot.discountPercent&&textScale('name',slot)===1&&textScale('sale',slot)===1)continue;
+   clearVersion2ProductArtwork(ctx,b,index,slots,ktalibonV2BackCard,ktalibonV2BackGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff8ec';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -9406,6 +9469,7 @@ async function ktalibonV2FrontCanvas({width=3508,height=2480}={}){
    const b=ktalibonV2FrontCard(index),large=groupIndex>=4;
    const seed=ktalibonV2FrontSeeds[index];
    if(product&&seed&&slot.productId===(state.catalogAliases?.[seed.id]||seed.id)&&product.name===seed.name&&Number(product.price)===Number(seed.price)&&!slot.image&&!product.image&&!slot.discountPercent&&textScale('name',slot)===1&&textScale('sale',slot)===1)continue;
+   clearVersion2ProductArtwork(ctx,b,index,slots,ktalibonV2FrontCard,ktalibonV2FrontGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff8ec';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -9502,6 +9566,7 @@ async function mcarmenV2BackCanvas({width=3508,height=2480}={}){
    const b=mcarmenV2BackCard(index),large=false;
    const seed=mcarmenV2BackSeeds[index];
    if(product&&seed&&slot.productId===(state.catalogAliases?.[seed.id]||seed.id)&&product.name===seed.name&&Number(product.price)===Number(seed.price)&&!slot.image&&!product.image&&!slot.discountPercent&&textScale('name',slot)===1&&textScale('sale',slot)===1)continue;
+   clearVersion2ProductArtwork(ctx,b,index,slots,mcarmenV2BackCard,mcarmenV2BackGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -9594,6 +9659,7 @@ async function mcarmenV2FrontCanvas({width=3508,height=2480}={}){
    const b=mcarmenV2FrontCard(index),large=groupIndex>=5;
    const seed=mcarmenV2FrontSeeds[index];
    if(product&&seed&&slot.productId===(state.catalogAliases?.[seed.id]||seed.id)&&product.name===seed.name&&Number(product.price)===Number(seed.price)&&!slot.image&&!product.image&&!slot.discountPercent&&textScale('name',slot)===1&&textScale('sale',slot)===1)continue;
+   clearVersion2ProductArtwork(ctx,b,index,slots,mcarmenV2FrontCard,mcarmenV2FrontGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -9686,6 +9752,7 @@ async function mloonV2BackCanvas({width=3508,height=2480}={}){
    const b=mloonV2BackCard(index),large=false;
    const seed=mloonV2BackSeeds[index];
    if(product&&seed&&slot.productId===(state.catalogAliases?.[seed.id]||seed.id)&&product.name===seed.name&&Number(product.price)===Number(seed.price)&&!slot.image&&!product.image&&!slot.discountPercent&&textScale('name',slot)===1&&textScale('sale',slot)===1)continue;
+   clearVersion2ProductArtwork(ctx,b,index,slots,mloonV2BackCard,mloonV2BackGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -9778,6 +9845,7 @@ async function mloonV2FrontCanvas({width=3508,height=2480}={}){
    const b=mloonV2FrontCard(index),large=groupIndex>=4;
    const seed=mloonV2FrontSeeds[index];
    if(product&&seed&&slot.productId===(state.catalogAliases?.[seed.id]||seed.id)&&product.name===seed.name&&Number(product.price)===Number(seed.price)&&!slot.image&&!product.image&&!slot.discountPercent&&textScale('name',slot)===1&&textScale('sale',slot)===1)continue;
+   clearVersion2ProductArtwork(ctx,b,index,slots,mloonV2FrontCard,mloonV2FrontGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -9870,6 +9938,7 @@ async function mubayV2BackCanvas({width=3508,height=2480}={}){
    const b=mubayV2BackCard(index),large=false;
    const seed=mubayV2BackSeeds[index];
    if(product&&seed&&slot.productId===(state.catalogAliases?.[seed.id]||seed.id)&&product.name===seed.name&&Number(product.price)===Number(seed.price)&&!slot.image&&!product.image&&!slot.discountPercent&&textScale('name',slot)===1&&textScale('sale',slot)===1)continue;
+   clearVersion2ProductArtwork(ctx,b,index,slots,mubayV2BackCard,mubayV2BackGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -9962,6 +10031,7 @@ async function mubayV2FrontCanvas({width=3508,height=2480}={}){
    const b=mubayV2FrontCard(index),large=groupIndex===4;
    const seed=mubayV2FrontSeeds[index];
    if(product&&seed&&slot.productId===(state.catalogAliases?.[seed.id]||seed.id)&&product.name===seed.name&&Number(product.price)===Number(seed.price)&&!slot.image&&!product.image&&!slot.discountPercent&&textScale('name',slot)===1&&textScale('sale',slot)===1)continue;
+   clearVersion2ProductArtwork(ctx,b,index,slots,mubayV2FrontCard,mubayV2FrontGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -10054,6 +10124,7 @@ async function clarinV2BackCanvas({width=3508,height=2480}={}){
    const b=clarinV2BackCard(index),large=false;
    const seed=clarinV2BackSeeds[index];
    if(product&&seed&&slot.productId===(state.catalogAliases?.[seed.id]||seed.id)&&product.name===seed.name&&Number(product.price)===Number(seed.price)&&!slot.image&&!product.image&&!slot.discountPercent&&textScale('name',slot)===1&&textScale('sale',slot)===1)continue;
+   clearVersion2ProductArtwork(ctx,b,index,slots,clarinV2BackCard,clarinV2BackGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -10146,6 +10217,7 @@ async function clarinV2FrontCanvas({width=3508,height=2480}={}){
    const b=clarinV2FrontCard(index),large=groupIndex>=4;
    const seed=clarinV2FrontSeeds[index];
    if(product&&seed&&slot.productId===(state.catalogAliases?.[seed.id]||seed.id)&&product.name===seed.name&&Number(product.price)===Number(seed.price)&&!slot.image&&!product.image&&!slot.discountPercent&&textScale('name',slot)===1&&textScale('sale',slot)===1)continue;
+   clearVersion2ProductArtwork(ctx,b,index,slots,clarinV2FrontCard,clarinV2FrontGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -10238,6 +10310,7 @@ async function getafeV2BackCanvas({width=3508,height=2480}={}){
    const b=getafeV2BackCard(index),large=false;
    const seed=getafeV2BackSeeds[index];
    if(product&&seed&&slot.productId===(state.catalogAliases?.[seed.id]||seed.id)&&product.name===seed.name&&Number(product.price)===Number(seed.price)&&!slot.image&&!product.image&&!slot.discountPercent&&textScale('name',slot)===1&&textScale('sale',slot)===1)continue;
+   clearVersion2ProductArtwork(ctx,b,index,slots,getafeV2BackCard,getafeV2BackGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -10330,6 +10403,7 @@ async function getafeV2FrontCanvas({width=3508,height=2480}={}){
    const b=getafeV2FrontCard(index),large=groupIndex>=4;
    const seed=getafeV2FrontSeeds[index];
    if(product&&seed&&slot.productId===(state.catalogAliases?.[seed.id]||seed.id)&&product.name===seed.name&&Number(product.price)===Number(seed.price)&&!slot.image&&!product.image&&!slot.discountPercent&&textScale('name',slot)===1&&textScale('sale',slot)===1)continue;
+   clearVersion2ProductArtwork(ctx,b,index,slots,getafeV2FrontCard,getafeV2FrontGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -10384,6 +10458,7 @@ const INABANGA_V2_BACK_ID='wester-inabanga-v2-back';
 const INABANGA_V2_BACK_ART="defaults/images/54f51b710458cfd92e76b03645a543ff9f39ad08ce2f724ba441e6efb8dc219d.jpg";
 const inabangaV2BackSeeds=[{"id": "wester-inabanga-v2-back-0", "templateId": "wester-inabanga-v2-back", "name": "Drawer Cabinet (4 Layers)", "price": 2000, "code": "", "image": null, "group": 0}, {"id": "wester-inabanga-v2-back-1", "templateId": "wester-inabanga-v2-back", "name": "Storage Box (50L)", "price": 2000, "code": "", "image": null, "group": 0}, {"id": "wester-inabanga-v2-back-2", "templateId": "wester-inabanga-v2-back", "name": "Utility Shelf (4 Layers)", "price": 2000, "code": "", "image": null, "group": 0}, {"id": "wester-inabanga-v2-back-3", "templateId": "wester-inabanga-v2-back", "name": "Basin (40 cm)", "price": 2000, "code": "", "image": null, "group": 1}, {"id": "wester-inabanga-v2-back-4", "templateId": "wester-inabanga-v2-back", "name": "Laundry Basket", "price": 2000, "code": "", "image": null, "group": 1}, {"id": "wester-inabanga-v2-back-5", "templateId": "wester-inabanga-v2-back", "name": "Water Dipper (1L)", "price": 2000, "code": "", "image": null, "group": 1}, {"id": "wester-inabanga-v2-back-6", "templateId": "wester-inabanga-v2-back", "name": "Thermos (1.5L)", "price": 2000, "code": "", "image": null, "group": 2}, {"id": "wester-inabanga-v2-back-7", "templateId": "wester-inabanga-v2-back", "name": "Ceramic Mug (350 mL)", "price": 2000, "code": "", "image": null, "group": 2}, {"id": "wester-inabanga-v2-back-8", "templateId": "wester-inabanga-v2-back", "name": "Food Cover (Large)", "price": 2000, "code": "", "image": null, "group": 2}, {"id": "wester-inabanga-v2-back-9", "templateId": "wester-inabanga-v2-back", "name": "Wall Fan (16 inches)", "price": 2000, "code": "", "image": null, "group": 3}, {"id": "wester-inabanga-v2-back-10", "templateId": "wester-inabanga-v2-back", "name": "Stand Fan (16 inches)", "price": 2000, "code": "", "image": null, "group": 3}, {"id": "wester-inabanga-v2-back-11", "templateId": "wester-inabanga-v2-back", "name": "Desk Fan (12 inches)", "price": 2000, "code": "", "image": null, "group": 3}, {"id": "wester-inabanga-v2-back-12", "templateId": "wester-inabanga-v2-back", "name": "Table (4 ft)", "price": 2000, "code": "", "image": null, "group": 4}, {"id": "wester-inabanga-v2-back-13", "templateId": "wester-inabanga-v2-back", "name": "Plastic Chair", "price": 2000, "code": "", "image": null, "group": 4}, {"id": "wester-inabanga-v2-back-14", "templateId": "wester-inabanga-v2-back", "name": "Food Keeper (5L)", "price": 2000, "code": "", "image": null, "group": 4}, {"id": "wester-inabanga-v2-back-15", "templateId": "wester-inabanga-v2-back", "name": "Storage Drawer (5 Layers)", "price": 2000, "code": "", "image": null, "group": 5}, {"id": "wester-inabanga-v2-back-16", "templateId": "wester-inabanga-v2-back", "name": "Shoe Rack (4 Layers)", "price": 2000, "code": "", "image": null, "group": 5}, {"id": "wester-inabanga-v2-back-17", "templateId": "wester-inabanga-v2-back", "name": "Organizer Box (Multi-compartment)", "price": 2000, "code": "", "image": null, "group": 5}, {"id": "wester-inabanga-v2-back-18", "templateId": "wester-inabanga-v2-back", "name": "Utility Bucket (12L)", "price": 2000, "code": "", "image": null, "group": 6}, {"id": "wester-inabanga-v2-back-19", "templateId": "wester-inabanga-v2-back", "name": "Laundry Board", "price": 2000, "code": "", "image": null, "group": 6}, {"id": "wester-inabanga-v2-back-20", "templateId": "wester-inabanga-v2-back", "name": "Laundry Basket (Large)", "price": 2000, "code": "", "image": null, "group": 6}, {"id": "wester-inabanga-v2-back-21", "templateId": "wester-inabanga-v2-back", "name": "Glass Bowl (6 inches)", "price": 2000, "code": "", "image": null, "group": 7}, {"id": "wester-inabanga-v2-back-22", "templateId": "wester-inabanga-v2-back", "name": "Dinner Plate (10.5 inches)", "price": 2000, "code": "", "image": null, "group": 7}, {"id": "wester-inabanga-v2-back-23", "templateId": "wester-inabanga-v2-back", "name": "Drinking Glass (350 mL)", "price": 2000, "code": "", "image": null, "group": 7}, {"id": "wester-inabanga-v2-back-24", "templateId": "wester-inabanga-v2-back", "name": "Stand Fan (18 inches)", "price": 2000, "code": "", "image": null, "group": 8}, {"id": "wester-inabanga-v2-back-25", "templateId": "wester-inabanga-v2-back", "name": "Desk Fan (12 inches)", "price": 2000, "code": "", "image": null, "group": 8}, {"id": "wester-inabanga-v2-back-26", "templateId": "wester-inabanga-v2-back", "name": "Floor Fan (18 inches)", "price": 2000, "code": "", "image": null, "group": 8}, {"id": "wester-inabanga-v2-back-27", "templateId": "wester-inabanga-v2-back", "name": "Water Container (20L)", "price": 2000, "code": "", "image": null, "group": 9}, {"id": "wester-inabanga-v2-back-28", "templateId": "wester-inabanga-v2-back", "name": "Stool (Medium)", "price": 2000, "code": "", "image": null, "group": 9}, {"id": "wester-inabanga-v2-back-29", "templateId": "wester-inabanga-v2-back", "name": "Plastic Chair", "price": 2000, "code": "", "image": null, "group": 9}];
 const inabangaV2BackGroups=[{"name": "Storage Units", "headerX": 45, "headerY": 450, "headerW": 680, "headerH": 85, "boxes": [[65, 550, 335, 380], [455, 550, 305, 380], [810, 550, 305, 380]], "photoHeights": [210, 210, 210]}, {"name": "Houseware", "headerX": 45, "headerY": 965, "headerW": 680, "headerH": 85, "boxes": [[65, 1050, 335, 300], [455, 1050, 305, 300], [810, 1050, 305, 300]], "photoHeights": [155, 155, 155]}, {"name": "Kitchenware", "headerX": 45, "headerY": 1380, "headerW": 680, "headerH": 85, "boxes": [[65, 1465, 335, 260], [455, 1465, 305, 260], [810, 1465, 305, 260]], "photoHeights": [135, 135, 135]}, {"name": "Electric Fans", "headerX": 45, "headerY": 1750, "headerW": 680, "headerH": 85, "boxes": [[65, 1830, 335, 245], [455, 1830, 305, 245], [810, 1830, 305, 245]], "photoHeights": [130, 130, 130]}, {"name": "Plasticware", "headerX": 45, "headerY": 2100, "headerW": 680, "headerH": 85, "boxes": [[65, 2170, 335, 230], [455, 2170, 305, 230], [810, 2170, 305, 230]], "photoHeights": [115, 115, 115]}, {"name": "Storage Units", "headerX": 1215, "headerY": 450, "headerW": 680, "headerH": 85, "boxes": [[1235, 550, 335, 380], [1625, 550, 305, 380], [1980, 550, 305, 380]], "photoHeights": [210, 210, 210]}, {"name": "Houseware", "headerX": 1215, "headerY": 965, "headerW": 680, "headerH": 85, "boxes": [[1235, 1050, 335, 300], [1625, 1050, 305, 300], [1980, 1050, 305, 300]], "photoHeights": [155, 155, 155]}, {"name": "Tableware", "headerX": 1215, "headerY": 1380, "headerW": 680, "headerH": 85, "boxes": [[1235, 1465, 335, 260], [1625, 1465, 305, 260], [1980, 1465, 305, 260]], "photoHeights": [135, 135, 135]}, {"name": "Electric Fans", "headerX": 1215, "headerY": 1750, "headerW": 680, "headerH": 85, "boxes": [[1235, 1830, 335, 245], [1625, 1830, 305, 245], [1980, 1830, 305, 245]], "photoHeights": [130, 130, 130]}, {"name": "Plasticware", "headerX": 1215, "headerY": 2100, "headerW": 680, "headerH": 85, "boxes": [[1235, 2170, 335, 230], [1625, 2170, 305, 230], [1980, 2170, 305, 230]], "photoHeights": [115, 115, 115]}].map((group,index)=>({...group,items:inabangaV2BackSeeds.filter(p=>p.group===index).map(p=>[p.name,p.price])}));
+const inabangaV2BackClearBoxes=[[50, 535, 375, 405], [430, 535, 355, 405], [790, 535, 345, 405], [50, 1035, 375, 320], [430, 1035, 355, 320], [790, 1035, 345, 320], [50, 1445, 375, 285], [430, 1445, 355, 285], [790, 1445, 345, 285], [50, 1815, 375, 265], [430, 1815, 355, 265], [790, 1815, 345, 265], [50, 2150, 375, 260], [430, 2150, 355, 260], [790, 2150, 345, 260], [1220, 535, 375, 405], [1600, 535, 355, 405], [1960, 535, 345, 405], [1220, 1035, 375, 320], [1600, 1035, 355, 320], [1960, 1035, 345, 320], [1220, 1445, 375, 285], [1600, 1445, 355, 285], [1960, 1445, 345, 285], [1220, 1815, 375, 265], [1600, 1815, 355, 265], [1960, 1815, 345, 265], [1220, 2150, 375, 260], [1600, 2150, 355, 260], [1960, 2150, 345, 260]];
 let inabangaV2BackArtwork=null;
 function inabangaV2BackState(){
  if(!state.inabangaV2Back)state.inabangaV2Back={slots:inabangaV2BackSeeds.map((p,index)=>({productId:state.catalogAliases?.[p.id]||p.id,group:p.group,discountPercent:0}))};
@@ -10422,6 +10497,7 @@ async function inabangaV2BackCanvas({width=3508,height=2480}={}){
    const b=inabangaV2BackCard(index),large=false;
    const seed=inabangaV2BackSeeds[index];
    if(product&&seed&&slot.productId===(state.catalogAliases?.[seed.id]||seed.id)&&product.name===seed.name&&Number(product.price)===Number(seed.price)&&!slot.image&&!product.image&&!slot.discountPercent&&textScale('name',slot)===1&&textScale('sale',slot)===1)continue;
+   clearVersion2ProductArtwork(ctx,b,index,slots,inabangaV2BackCard,inabangaV2BackGroups,inabangaV2BackClearBoxes[index]);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -10476,6 +10552,7 @@ const INABANGA_V2_FRONT_ID='wester-inabanga-v2-front';
 const INABANGA_V2_FRONT_ART="defaults/images/935f5db011a3c5b0ded808f59ac3faa7a3429c63ad3439af6c415b38aede89f8.jpg";
 const inabangaV2FrontSeeds=[{"id": "wester-inabanga-v2-front-0", "templateId": "wester-inabanga-v2-front", "name": "Storage Box (50L)", "price": 2000, "code": "", "image": null, "group": 0}, {"id": "wester-inabanga-v2-front-1", "templateId": "wester-inabanga-v2-front", "name": "Drawer Cabinet (4 Layers)", "price": 2000, "code": "", "image": null, "group": 0}, {"id": "wester-inabanga-v2-front-2", "templateId": "wester-inabanga-v2-front", "name": "Storage Rack (4 Layers)", "price": 2000, "code": "", "image": null, "group": 0}, {"id": "wester-inabanga-v2-front-3", "templateId": "wester-inabanga-v2-front", "name": "Shoe Cabinet (2-Door)", "price": 2000, "code": "", "image": null, "group": 0}, {"id": "wester-inabanga-v2-front-4", "templateId": "wester-inabanga-v2-front", "name": "Organizer Box (Multi-compartment)", "price": 2000, "code": "", "image": null, "group": 0}, {"id": "wester-inabanga-v2-front-5", "templateId": "wester-inabanga-v2-front", "name": "Laundry Basket", "price": 2000, "code": "", "image": null, "group": 1}, {"id": "wester-inabanga-v2-front-6", "templateId": "wester-inabanga-v2-front", "name": "Trash Bin (30L)", "price": 2000, "code": "", "image": null, "group": 1}, {"id": "wester-inabanga-v2-front-7", "templateId": "wester-inabanga-v2-front", "name": "Clothes Hanger Set (10 pcs)", "price": 2000, "code": "", "image": null, "group": 1}, {"id": "wester-inabanga-v2-front-8", "templateId": "wester-inabanga-v2-front", "name": "Folding Stool", "price": 2000, "code": "", "image": null, "group": 1}, {"id": "wester-inabanga-v2-front-9", "templateId": "wester-inabanga-v2-front", "name": "Utility Bucket (10L)", "price": 2000, "code": "", "image": null, "group": 1}, {"id": "wester-inabanga-v2-front-10", "templateId": "wester-inabanga-v2-front", "name": "Stock Pot (24 cm)", "price": 2000, "code": "", "image": null, "group": 2}, {"id": "wester-inabanga-v2-front-11", "templateId": "wester-inabanga-v2-front", "name": "Frying Pan (28 cm)", "price": 2000, "code": "", "image": null, "group": 2}, {"id": "wester-inabanga-v2-front-12", "templateId": "wester-inabanga-v2-front", "name": "Dinner Plate Set (12 pcs)", "price": 2000, "code": "", "image": null, "group": 2}, {"id": "wester-inabanga-v2-front-13", "templateId": "wester-inabanga-v2-front", "name": "Bowl Set (6 pcs)", "price": 2000, "code": "", "image": null, "group": 2}, {"id": "wester-inabanga-v2-front-14", "templateId": "wester-inabanga-v2-front", "name": "Drinking Glass Set (6 pcs)", "price": 2000, "code": "", "image": null, "group": 2}, {"id": "wester-inabanga-v2-front-15", "templateId": "wester-inabanga-v2-front", "name": "Desk Fan (12 inches)", "price": 2000, "code": "", "image": null, "group": 3}, {"id": "wester-inabanga-v2-front-16", "templateId": "wester-inabanga-v2-front", "name": "Stand Fan (16 inches)", "price": 2000, "code": "", "image": null, "group": 3}, {"id": "wester-inabanga-v2-front-17", "templateId": "wester-inabanga-v2-front", "name": "Wall Fan (16 inches)", "price": 2000, "code": "", "image": null, "group": 3}, {"id": "wester-inabanga-v2-front-18", "templateId": "wester-inabanga-v2-front", "name": "Tower Fan (32 inches)", "price": 2000, "code": "", "image": null, "group": 3}, {"id": "wester-inabanga-v2-front-19", "templateId": "wester-inabanga-v2-front", "name": "Floor Fan (18 inches)", "price": 2000, "code": "", "image": null, "group": 3}, {"id": "wester-inabanga-v2-front-20", "templateId": "wester-inabanga-v2-front", "name": "Basin (40 cm)", "price": 2000, "code": "", "image": null, "group": 4}, {"id": "wester-inabanga-v2-front-21", "templateId": "wester-inabanga-v2-front", "name": "Pail (12L)", "price": 2000, "code": "", "image": null, "group": 4}, {"id": "wester-inabanga-v2-front-22", "templateId": "wester-inabanga-v2-front", "name": "Pitcher (2L)", "price": 2000, "code": "", "image": null, "group": 4}, {"id": "wester-inabanga-v2-front-23", "templateId": "wester-inabanga-v2-front", "name": "Food Container Set (5 pcs)", "price": 2000, "code": "", "image": null, "group": 4}, {"id": "wester-inabanga-v2-front-24", "templateId": "wester-inabanga-v2-front", "name": "Utility Tray (Medium)", "price": 2000, "code": "", "image": null, "group": 4}];
 const inabangaV2FrontGroups=[{"name": "Storage Units", "headerX": 45, "headerY": 690, "headerW": 680, "headerH": 85, "boxes": [[40, 835, 215, 445], [280, 835, 195, 445], [495, 835, 195, 445], [715, 835, 195, 445], [935, 835, 195, 445]], "photoHeights": [240, 240, 240, 240, 240]}, {"name": "Houseware", "headerX": 45, "headerY": 1345, "headerW": 680, "headerH": 85, "boxes": [[40, 1465, 215, 395], [280, 1465, 195, 395], [495, 1465, 195, 395], [715, 1465, 195, 395], [935, 1465, 195, 395]], "photoHeights": [220, 220, 220, 220, 220]}, {"name": "Kitchenware & Tableware", "headerX": 45, "headerY": 1910, "headerW": 1040, "headerH": 85, "boxes": [[40, 2030, 215, 350], [280, 2030, 195, 350], [495, 2030, 195, 350], [715, 2030, 195, 350], [935, 2030, 195, 350]], "photoHeights": [180, 180, 180, 180, 180]}, {"name": "Electric Fan", "headerX": 1230, "headerY": 130, "headerW": 1050, "headerH": 120, "boxes": [[1215, 330, 330, 620], [1595, 330, 320, 620], [1970, 330, 320, 620], [1220, 1000, 470, 610], [1745, 1000, 540, 610]], "photoHeights": [410, 410, 410, 420, 420]}, {"name": "Plasticware", "headerX": 1215, "headerY": 1700, "headerW": 680, "headerH": 85, "boxes": [[1210, 1835, 215, 455], [1450, 1835, 195, 455], [1665, 1835, 195, 455], [1885, 1835, 195, 455], [2105, 1835, 195, 455]], "photoHeights": [250, 250, 250, 250, 250]}].map((group,index)=>({...group,items:inabangaV2FrontSeeds.filter(p=>p.group===index).map(p=>[p.name,p.price])}));
+const inabangaV2FrontClearBoxes=[[22, 815, 246, 475], [273, 815, 207, 475], [482, 815, 220, 475], [704, 815, 212, 475], [918, 815, 228, 475], [22, 1445, 246, 425], [273, 1445, 207, 425], [482, 1445, 220, 425], [704, 1445, 212, 425], [918, 1445, 228, 425], [22, 2015, 246, 370], [273, 2015, 207, 370], [482, 2015, 220, 370], [704, 2015, 212, 370], [918, 2015, 228, 370], [1200, 315, 360, 645], [1580, 315, 350, 645], [1945, 315, 355, 645], [1200, 985, 500, 635], [1725, 985, 575, 635], [1190, 1820, 230, 480], [1422, 1820, 220, 480], [1644, 1820, 210, 480], [1856, 1820, 230, 480], [2088, 1820, 220, 480]];
 let inabangaV2FrontArtwork=null;
 function inabangaV2FrontState(){
  if(!state.inabangaV2Front)state.inabangaV2Front={slots:inabangaV2FrontSeeds.map((p,index)=>({productId:state.catalogAliases?.[p.id]||p.id,group:p.group,discountPercent:0}))};
@@ -10514,6 +10591,7 @@ async function inabangaV2FrontCanvas({width=3508,height=2480}={}){
    const b=inabangaV2FrontCard(index),large=groupIndex===3;
    const seed=inabangaV2FrontSeeds[index];
    if(product&&seed&&slot.productId===(state.catalogAliases?.[seed.id]||seed.id)&&product.name===seed.name&&Number(product.price)===Number(seed.price)&&!slot.image&&!product.image&&!slot.discountPercent&&textScale('name',slot)===1&&textScale('sale',slot)===1)continue;
+   clearVersion2ProductArtwork(ctx,b,index,slots,inabangaV2FrontCard,inabangaV2FrontGroups,inabangaV2FrontClearBoxes[index]);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
@@ -10563,7 +10641,7 @@ function syncInabangaV2FrontControls(){
  if(!panel.hidden)inabangaV2FrontGroups.slice(0,5).forEach((group,index)=>{const input=$('inabangaV2FrontLabel-'+index);if(document.activeElement!==input)input.value=inabangaV2FrontState().groupNames[index]??group.name});
 }
 
-﻿// Internal print contracts; version names are never user-facing labels.
+// Internal print contracts; version names are never user-facing labels.
 const TEMPLATE_VERSION_1 = Object.freeze({version:1,name:'Template Version 1'});
 const TEMPLATE_VERSION_2 = Object.freeze({version:2,name:'Template Version 2',paper:[297,210],width:3508,height:2480});
 function templateVersion(id=state.templateId){return [INABANGA_V2_FRONT_ID,INABANGA_V2_BACK_ID,GETAFE_V2_FRONT_ID,GETAFE_V2_BACK_ID,CLARIN_V2_FRONT_ID,CLARIN_V2_BACK_ID,MUBAY_V2_FRONT_ID,MUBAY_V2_BACK_ID,MLOON_V2_FRONT_ID,MLOON_V2_BACK_ID,MCARMEN_V2_FRONT_ID,MCARMEN_V2_BACK_ID,KTALIBON_V2_FRONT_ID,KTALIBON_V2_BACK_ID,AMIKKA_V2_FRONT_ID,AMIKKA_V2_BACK_ID,MOLLY_V2_FRONT_ID,MOLLY_V2_BACK_ID,DAUIS_V2_FRONT_ID,DAUIS_V2_BACK_ID,WILSTAR_V2_FRONT_ID,WILSTAR_V2_BACK_ID,WESTER_V2_FRONT_ID,WESTER_V2_BACK_ID,SIBONGA_V2_FRONT_ID,SIBONGA_V2_BACK_ID,ALBAL_V2_FRONT_ID,ALBAL_V2_BACK_ID,BOGO_V2_FRONT_ID,BOGO_V2_BACK_ID,BOGO_V2_FRONT_ID,ATOMI_V2_FRONT_ID,ATOMI_V2_BACK_ID,ALPHA_V2_FRONT_ID,ALPHA_V2_BACK_ID,SHELDON_V2_FRONT_ID,SHELDON_V2_FRONT_ID,SHELDON_V2_BACK_ID,CARCAR_V2_FRONT_ID,CARCAR_V2_BACK_ID,TAYUD_V2_FRONT_ID,TAYUD_V2_BACK_ID,TALISAY_V2_BACK_ID,OPON_V2_FRONT_ID,OPON_V2_BACK_ID,CATMON_V2_FRONT_ID,CATMON_V2_BACK_ID,BALAMBAN_V2_FRONT_ID,BALAMBAN_V2_BACK_ID,DANAO_V2_FRONT_ID,DANAO_V2_BACK_ID,PINAM_V2_BACK_ID,PINAM_V2_FRONT_ID,CARMEN_V2_FRONT_ID,CARMEN_V2_BACK_ID,BABAG_V2_BACK_ID,BABAG_V2_FRONT_ID,PESO_V2_BACK_ID,PESO_V2_FRONT_ID,UBEST_V2_FRONT_ID,UBEST_V2_BACK_ID,TISA_V2_FRONT_ID,TISA_V2_BACK_ID,KAZUMI_V2_BACK_ID,KAZUMI_V2_FRONT_ID,ONEPLUS_V2_BACK_ID,ONEPLUS_V2_FRONT_ID,GINSEY_V2_BACK_ID,UNICO_V2_FRONT_ID,WELMART_V2_BACK_ID,WELMART_V2_FRONT_ID,GINSEY_V2_FRONT_ID,BESTCO_V2_BACK_ID,BESTCO_V2_FRONT_ID,HOME_V2_BACK_ID,HOME_V2_FRONT_ID,ALKEIA_V2_FRONT_ID,ALKEIA_V2_BACK_ID].includes(id)?TEMPLATE_VERSION_2:TEMPLATE_VERSION_1}
@@ -10604,6 +10682,41 @@ async function exportTemplateVersion2(format='pdf',ready=true){
   showNotice('A4 landscape '+format.toUpperCase()+' downloaded. Direct print: A4 landscape, margins None, scale 100%; a centered 3 mm safe border is included. For downloaded files, use Fit to printable area.');
  }catch(error){console.error(error);showNotice('Could not create the file. Wait for the artwork to load and try again.')}
  finally{btn.disabled=false;btn.removeAttribute('aria-busy');label.textContent=previous;syncProductActions()}
+}
+
+// Artwork contains baked-in product photos. Clear outside the editable inset too,
+// before applying its rounded clip, so transparent uploads cannot reveal them.
+function clearVersion2ProductArtwork(ctx,b,index,slots,card,groups,explicit=null){
+ let left=b.x-32,top=b.y-32,right=b.x+b.w+32,bottom=b.y+b.h+32;
+ if(explicit){[left,top]=explicit;right=Math.max(b.x+b.w,left+explicit[2]);bottom=Math.max(b.y+b.h,top+explicit[3]);left=Math.min(left,b.x);top=Math.min(top,b.y)}
+ else {
+  slots.forEach((slot,i)=>{
+   if(i===index)return;
+   const other=card(i);
+   const verticalOverlap=Math.min(b.y+b.h,other.y+other.h)-Math.max(b.y,other.y);
+   const horizontalOverlap=Math.min(b.x+b.w,other.x+other.w)-Math.max(b.x,other.x);
+   if(verticalOverlap>0){
+    if(other.x+other.w<=b.x)left=Math.max(left,(other.x+other.w+b.x)/2);
+    if(other.x>=b.x+b.w)right=Math.min(right,(b.x+b.w+other.x)/2);
+   }
+   if(horizontalOverlap>0){
+    if(other.y+other.h<=b.y)top=Math.max(top,(other.y+other.h+b.y)/2);
+    if(other.y>=b.y+b.h)bottom=Math.min(bottom,(b.y+b.h+other.y)/2);
+   }
+  });
+  const group=groups[slots[index]?.group];
+  if(group&&group.headerY<b.y)top=Math.max(top,Math.min(b.y,group.headerY+(group.headerH||70)));
+  // Do not cross a brochure fold into store photography or contact details.
+  const panel=Math.floor((b.x+b.w/2)/(3508/3));
+  for(const heading of groups){
+   const headingPanel=heading.panel??Math.floor((heading.headerX??0)/(3508/3));
+   if(headingPanel===panel&&heading.headerY>=b.y+b.h)bottom=Math.min(bottom,heading.headerY);
+  }
+  left=Math.max(left,panel*3508/3);right=Math.min(right,(panel+1)*3508/3);
+ }
+ left=Math.max(0,left);top=Math.max(0,top);right=Math.min(3508,right);bottom=Math.min(2480,bottom);
+ ctx.save();ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.fillStyle='#fff';
+ ctx.fillRect(left,top,right-left,bottom-top);ctx.restore();
 }
 
 // END HOME EXPRESS COLLECTION

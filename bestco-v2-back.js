@@ -39,6 +39,7 @@ async function bestcoV2BackCanvas({width=3508,height=2480}={}){
   for(let column=0;column<5;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
    const b={x:(group.panel?[1194,1423,1653,1877,2104]:[49,267,485,702,917])[column],y:group.y,w:group.panel?202:198,h:group.h};
+   clearVersion2ProductArtwork(ctx,b,index,slots,bestcoV2BackCard,bestcoV2BackGroups,null);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
    ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
