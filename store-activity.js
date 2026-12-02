@@ -46,7 +46,7 @@
   expired=()=>{for(const dialog of [printDialog,adminDialog,detail,notificationDialog,approvalDialog])if(dialog.open)dialog.close();items.replaceChildren();detail.querySelector('[data-preview]').removeAttribute('src');detailRow=null;viewKey='';baseline=null;onExpired()};
   const toolbar=document.querySelector('.top-actions'),printButton=document.getElementById('printBtn');
   const dashboard=node('button','Store activity','btn');dashboard.id='storeActivityDashboard';dashboard.type='button';dashboard.hidden=true;toolbar.append(dashboard);
-  const sync=node('button','Activity sync pending — retry','btn btn-sm');sync.id='storeActivitySync';sync.type='button';sync.hidden=true;toolbar.append(sync);
+  const sync=node('button','Activity sync pending — retry','btn btn-sm');sync.id='storeActivitySync';sync.type='button';sync.hidden=true; // Keep retry state internal; do not show a toolbar button.
   const printDialog=node('dialog',undefined,'store-service-dialog');printDialog.id='storePrintRequest';printDialog.setAttribute('aria-labelledby','storePrintTitle');
   printDialog.innerHTML='<div class="store-service-body"><h2 id="storePrintTitle">Print poster</h2><p data-template></p><img data-preview alt="Poster preview for admin review"><p data-status role="status" aria-live="polite"></p><label data-note-label>Note to admin (optional)<textarea data-note maxlength="1000" rows="3"></textarea></label><div class="store-service-actions"><button type="button" class="btn" data-close>Close</button><button type="button" class="btn btn-dark" data-send>Send request to admin</button><button type="button" class="btn" data-retry hidden>Retry</button></div></div>';
   document.body.append(printDialog);
