@@ -41,8 +41,8 @@ async function ktalibonV2BackCanvas({width=3508,height=2480}={}){
    const b=ktalibonV2BackCard(index),large=false;
    const seed=ktalibonV2BackSeeds[index];
    if(product&&seed&&slot.productId===(state.catalogAliases?.[seed.id]||seed.id)&&product.name===seed.name&&Number(product.price)===Number(seed.price)&&!slot.image&&!product.image&&!slot.discountPercent&&textScale('name',slot)===1&&textScale('sale',slot)===1)continue;
-   clearVersion2ProductArtwork(ctx,b,index,slots,ktalibonV2BackCard,ktalibonV2BackGroups,null,ktalibonV2BackArtwork);
-   ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
+   const interior=clearVersion2ProductArtwork(ctx,b,index,slots,ktalibonV2BackCard,ktalibonV2BackGroups,null,ktalibonV2BackArtwork,KTALIBON_V2_BACK_ID);
+   ctx.save();clipVersion2CardInterior(ctx,interior);
    ctx.fillStyle='#fff8ec';ctx.fillRect(b.x,b.y,b.w,b.h);
 
    if(slot){
@@ -66,6 +66,7 @@ async function ktalibonV2BackCanvas({width=3508,height=2480}={}){
    ctx.restore();
   }
  });
+ restoreVersion2CardBorders(ctx,KTALIBON_V2_BACK_ID);
  return canvas;
 }
 

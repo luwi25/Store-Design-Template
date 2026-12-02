@@ -41,8 +41,8 @@ async function westerV2FrontCanvas({width=3508,height=2480}={}){
    const b=westerV2FrontCard(index),large=true;
    const seed=westerV2FrontSeeds[index];
    if(product&&seed&&slot.productId===(state.catalogAliases?.[seed.id]||seed.id)&&product.name===seed.name&&Number(product.price)===Number(seed.price)&&!slot.image&&!product.image&&!slot.discountPercent&&textScale('name',slot)===1&&textScale('sale',slot)===1)continue;
-   clearVersion2ProductArtwork(ctx,b,index,slots,westerV2FrontCard,westerV2FrontGroups,null,westerV2FrontArtwork);
-   ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
+   const interior=clearVersion2ProductArtwork(ctx,b,index,slots,westerV2FrontCard,westerV2FrontGroups,null,westerV2FrontArtwork,WESTER_V2_FRONT_ID);
+   ctx.save();clipVersion2CardInterior(ctx,interior);
 
    if(slot){
     const {size,lines,lineHeight}=homeCollectionNameLayout(ctx,product?.name||'Choose a product',b.w-24,(large?44:26)*textScale('name',slot));
@@ -65,6 +65,7 @@ async function westerV2FrontCanvas({width=3508,height=2480}={}){
    ctx.restore();
   }
  });
+ restoreVersion2CardBorders(ctx,WESTER_V2_FRONT_ID);
  return canvas;
 }
 

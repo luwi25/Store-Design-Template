@@ -41,8 +41,8 @@ async function unicoV2FrontCanvas({width=3508,height=2480}={}){
    const b=unicoV2FrontCard(index),large=false;
    const seed=unicoV2FrontSeeds[index];
    if(product&&seed&&slot.productId===(state.catalogAliases?.[seed.id]||seed.id)&&product.name===seed.name&&Number(product.price)===Number(seed.price)&&!slot.image&&!product.image&&!slot.discountPercent&&!slot.name&&!slot.price&&textScale('name',slot)===1&&textScale('sale',slot)===1)continue;
-   clearVersion2ProductArtwork(ctx,b,index,slots,unicoV2FrontCard,unicoV2FrontGroups,null,unicoV2FrontArtwork);
-   ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
+   const interior=clearVersion2ProductArtwork(ctx,b,index,slots,unicoV2FrontCard,unicoV2FrontGroups,null,unicoV2FrontArtwork,UNICO_V2_FRONT_ID);
+   ctx.save();clipVersion2CardInterior(ctx,interior);
 
    if(slot&&groupIndex===7){
     const im=photos[index],textX=b.x+164,textW=b.w-174;
@@ -70,6 +70,7 @@ async function unicoV2FrontCanvas({width=3508,height=2480}={}){
    ctx.restore();
   }
  });
+ restoreVersion2CardBorders(ctx,UNICO_V2_FRONT_ID);
  return canvas;
 }
 

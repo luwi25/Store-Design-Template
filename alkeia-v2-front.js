@@ -41,8 +41,8 @@ async function alkeiaV2FrontCanvas({width=3508,height=2480}={}){
   for(let column=0;column<5;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
    const b=alkeiaV2FrontCard(index),large=groupIndex>=5;
-   clearVersion2ProductArtwork(ctx,b,index,slots,alkeiaV2FrontCard,alkeiaV2FrontGroups,null,alkeiaV2FrontArtwork);
-   ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
+   const interior=clearVersion2ProductArtwork(ctx,b,index,slots,alkeiaV2FrontCard,alkeiaV2FrontGroups,null,alkeiaV2FrontArtwork,ALKEIA_V2_FRONT_ID);
+   ctx.save();clipVersion2CardInterior(ctx,interior);
    ctx.fillStyle='#ffdc00';roundRect(ctx,b.x+16,b.y+b.h-(large?95:20),b.w-32,large?80:10,large?40:5);ctx.fill();
    if(slot){
     const {size,lines,lineHeight}=homeCollectionNameLayout(ctx,product?.name||'Choose a product',b.w-24,(large?44:26)*textScale('name',slot));
@@ -61,6 +61,7 @@ async function alkeiaV2FrontCanvas({width=3508,height=2480}={}){
    ctx.restore();
   }
  });
+ restoreVersion2CardBorders(ctx,ALKEIA_V2_FRONT_ID);
  return canvas;
 }
 

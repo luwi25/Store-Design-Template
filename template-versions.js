@@ -43,7 +43,14 @@ async function exportTemplateVersion2(format='pdf',ready=true){
 
 // Artwork contains baked-in product photos. Clear outside the editable inset too,
 // before applying its rounded clip, so transparent uploads cannot reveal them.
-function clearVersion2ProductArtwork(ctx,b,index,slots,card,groups,explicit=null,artwork=null){
+function clearVersion2ProductArtwork(ctx,b,index,slots,card,groups,explicit=null,artwork=null,templateId=null){
+ const frame=version2CardFrames[templateId]?.[index];
+ if(frame){
+  ctx.save();ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.fillStyle=version2CardBackground(ctx,artwork,b);
+  roundRect(ctx,frame.x,frame.y,frame.w,frame.h,frame.radius);ctx.fill();ctx.restore();
+  const regions=version2ClearedRegions.get(ctx)||[];regions.push(frame);version2ClearedRegions.set(ctx,regions);
+  return version2CardInterior(templateId,index,b);
+ }
  let left=b.x-32,top=b.y-32,right=b.x+b.w+32,bottom=b.y+b.h+32;
  if(explicit){[left,top]=explicit;right=Math.max(b.x+b.w,left+explicit[2]);bottom=Math.max(b.y+b.h,top+explicit[3]);left=Math.min(left,b.x);top=Math.min(top,b.y)}
  else {
@@ -74,6 +81,8 @@ function clearVersion2ProductArtwork(ctx,b,index,slots,card,groups,explicit=null
  left=Math.max(0,left);top=Math.max(0,top);right=Math.min(3508,right);bottom=Math.min(2480,bottom);
  ctx.save();ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.fillStyle=version2CardBackground(ctx,artwork,b);
  ctx.fillRect(left,top,right-left,bottom-top);ctx.restore();
+ const regions=version2ClearedRegions.get(ctx)||[];regions.push({x:left,y:top,w:right-left,h:bottom-top});version2ClearedRegions.set(ctx,regions);
+ return version2CardInterior(templateId,index,b);
 }
 
 // Sample the original card gutters, not the replacement image. Cache a small
@@ -120,4 +129,31 @@ function version2CardBackground(ctx,artwork,b){
  const gradient=ctx.createLinearGradient(0,b.y,0,b.y+b.h);
  colors.forEach((color,i)=>gradient.addColorStop(i/2,'rgb('+color.join(',')+')'));
  return gradient;
+}
+
+// Frame metadata uses the original 3508 x 2480 artwork coordinates. Rounded
+// outlines and white/gold strokes are reconstructed separately from product photos.
+// Null entries belong to layouts with a shared panel and no individual frame.
+// Rebuild frames touched by the
+// opaque clearing region, including adjacent edges, after all products are drawn.
+const version2CardFrames=__V2_CARD_FRAMES__;
+const version2ClearedRegions=new WeakMap();
+function version2CardInterior(templateId,index,b){
+ const frame=version2CardFrames[templateId]?.[index];
+ if(!frame)return {...b,radius:24};
+ const inset=frame.lineWidth/2+1;
+ return {x:frame.x+inset,y:frame.y+inset,w:frame.w-2*inset,h:frame.h-2*inset,radius:Math.max(0,frame.radius-inset)};
+}
+function clipVersion2CardInterior(ctx,interior){
+ roundRect(ctx,interior.x,interior.y,interior.w,interior.h,interior.radius);ctx.clip();
+}
+function restoreVersion2CardBorders(ctx,templateId){
+ const regions=version2ClearedRegions.get(ctx);if(!regions)return;
+ ctx.save();ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+ for(const frame of version2CardFrames[templateId]||[]){
+  if(!frame||!regions.some(r=>r.x<frame.x+frame.w&&r.x+r.w>frame.x&&r.y<frame.y+frame.h&&r.y+r.h>frame.y))continue;
+  ctx.strokeStyle=frame.color;ctx.lineWidth=frame.lineWidth;
+  roundRect(ctx,frame.x,frame.y,frame.w,frame.h,frame.radius);ctx.stroke();
+ }
+ ctx.restore();version2ClearedRegions.delete(ctx);
 }

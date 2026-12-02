@@ -39,8 +39,8 @@ async function bestcoV2BackCanvas({width=3508,height=2480}={}){
   for(let column=0;column<5;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
    const b={x:(group.panel?[1194,1423,1653,1877,2104]:[49,267,485,702,917])[column],y:group.y,w:group.panel?202:198,h:group.h};
-   clearVersion2ProductArtwork(ctx,b,index,slots,bestcoV2BackCard,bestcoV2BackGroups,null,bestcoV2BackArtwork);
-   ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
+   const interior=clearVersion2ProductArtwork(ctx,b,index,slots,bestcoV2BackCard,bestcoV2BackGroups,null,bestcoV2BackArtwork,BESTCO_V2_BACK_ID);
+   ctx.save();clipVersion2CardInterior(ctx,interior);
 
    if(slot){
     const {size,lines,lineHeight}=homeCollectionNameLayout(ctx,product?.name||'Choose a product',b.w-24,26*textScale('name',slot));
@@ -59,6 +59,7 @@ async function bestcoV2BackCanvas({width=3508,height=2480}={}){
    ctx.restore();
   }
  });
+ restoreVersion2CardBorders(ctx,BESTCO_V2_BACK_ID);
  return canvas;
 }
 

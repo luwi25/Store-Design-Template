@@ -39,8 +39,8 @@ async function oponV2BackCanvas({width=3508,height=2480}={}){
   for(let column=0;column<indices.length;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
    const b=oponV2BackCard(index),large=false;
-   clearVersion2ProductArtwork(ctx,b,index,slots,oponV2BackCard,oponV2BackGroups,null,oponV2BackArtwork);
-   ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
+   const interior=clearVersion2ProductArtwork(ctx,b,index,slots,oponV2BackCard,oponV2BackGroups,null,oponV2BackArtwork,OPON_V2_BACK_ID);
+   ctx.save();clipVersion2CardInterior(ctx,interior);
 
    if(slot){
     const {size,lines,lineHeight}=homeCollectionNameLayout(ctx,product?.name||'Choose a product',b.w-24,(large?44:23)*textScale('name',slot));
@@ -63,6 +63,7 @@ async function oponV2BackCanvas({width=3508,height=2480}={}){
    ctx.restore();
   }
  });
+ restoreVersion2CardBorders(ctx,OPON_V2_BACK_ID);
  return canvas;
 }
 

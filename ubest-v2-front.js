@@ -39,8 +39,8 @@ async function ubestV2FrontCanvas({width=3508,height=2480}={}){
   for(let column=0;column<indices.length;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
    const b=ubestV2FrontCard(index),large=groupIndex>=5;
-   clearVersion2ProductArtwork(ctx,b,index,slots,ubestV2FrontCard,ubestV2FrontGroups,null,ubestV2FrontArtwork);
-   ctx.save();roundRect(ctx,b.x-10,b.y-8,b.w+20,b.h+20,24);ctx.clip();
+   const interior=clearVersion2ProductArtwork(ctx,b,index,slots,ubestV2FrontCard,ubestV2FrontGroups,null,ubestV2FrontArtwork,UBEST_V2_FRONT_ID);
+   ctx.save();clipVersion2CardInterior(ctx,interior);
 
    if(slot){
     const {size,lines,lineHeight}=homeCollectionNameLayout(ctx,product?.name||'Choose a product',b.w-24,(large?44:26)*textScale('name',slot));
@@ -63,6 +63,7 @@ async function ubestV2FrontCanvas({width=3508,height=2480}={}){
    ctx.restore();
   }
  });
+ restoreVersion2CardBorders(ctx,UBEST_V2_FRONT_ID);
  return canvas;
 }
 
