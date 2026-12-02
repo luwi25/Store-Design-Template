@@ -41,9 +41,8 @@ async function sheldonV2FrontCanvas({width=3508,height=2480}={}){
    const b=sheldonV2FrontCard(index),large=groupIndex>=4;
    const seed=sheldonV2FrontSeeds[index];
    if(product&&seed&&slot.productId===(state.catalogAliases?.[seed.id]||seed.id)&&product.name===seed.name&&Number(product.price)===Number(seed.price)&&!slot.image&&!product.image&&!slot.discountPercent&&textScale('name',slot)===1&&textScale('sale',slot)===1)continue;
-   clearVersion2ProductArtwork(ctx,b,index,slots,sheldonV2FrontCard,sheldonV2FrontGroups,null);
+   clearVersion2ProductArtwork(ctx,b,index,slots,sheldonV2FrontCard,sheldonV2FrontGroups,null,sheldonV2FrontArtwork);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
-   ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
    if(slot){
     const {size,lines,lineHeight}=homeCollectionNameLayout(ctx,product?.name||'Choose a product',b.w-24,(large?44:26)*textScale('name',slot));

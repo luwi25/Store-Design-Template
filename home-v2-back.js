@@ -39,9 +39,8 @@ async function homeV2BackCanvas({width=3508,height=2480}={}){
   for(let column=0;column<5;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
    const b={x:[40,263,485,707,927][column]+group.panel*1172,y:group.y,w:200,h:group.h};
-   clearVersion2ProductArtwork(ctx,b,index,slots,homeV2BackCard,homeV2BackGroups,null);
+   clearVersion2ProductArtwork(ctx,b,index,slots,homeV2BackCard,homeV2BackGroups,null,homeV2BackArtwork);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
-   ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
    if(slot){
     const {size,lines,lineHeight}=homeCollectionNameLayout(ctx,product?.name||'Choose a product',b.w-24,26*textScale('name',slot));

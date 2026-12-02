@@ -46,9 +46,8 @@ async function danaoV2BackCanvas({width=3508,height=2480}={}){
   for(let column=0;column<indices.length;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
    const b=danaoV2BackCard(index),large=false;
-   clearVersion2ProductArtwork(ctx,b,index,slots,danaoV2BackCard,danaoV2BackGroups,null);
+   clearVersion2ProductArtwork(ctx,b,index,slots,danaoV2BackCard,danaoV2BackGroups,null,danaoV2BackArtwork);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
-   ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
    if(slot){
     const {size,lines,lineHeight}=homeCollectionNameLayout(ctx,product?.name||'Choose a product',b.w-24,(large?44:26)*textScale('name',slot));

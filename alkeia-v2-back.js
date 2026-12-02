@@ -39,9 +39,8 @@ async function alkeiaV2BackCanvas({width=3508,height=2480}={}){
   for(let column=0;column<5;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
    const b={x:[30,256,482,704,930][column]+group.panel*1172,y:group.y,w:213,h:group.h};
-   clearVersion2ProductArtwork(ctx,b,index,slots,alkeiaV2BackCard,alkeiaV2BackGroups,null);
+   clearVersion2ProductArtwork(ctx,b,index,slots,alkeiaV2BackCard,alkeiaV2BackGroups,null,alkeiaV2BackArtwork);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
-   ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
    ctx.fillStyle='#ffdc00';roundRect(ctx,b.x+16,b.y+b.h-20,b.w-32,10,5);ctx.fill();
    if(slot){
     const {size,lines,lineHeight}=homeCollectionNameLayout(ctx,product?.name||'Choose a product',b.w-24,26*textScale('name',slot));

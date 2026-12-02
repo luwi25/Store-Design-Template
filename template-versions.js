@@ -43,7 +43,7 @@ async function exportTemplateVersion2(format='pdf',ready=true){
 
 // Artwork contains baked-in product photos. Clear outside the editable inset too,
 // before applying its rounded clip, so transparent uploads cannot reveal them.
-function clearVersion2ProductArtwork(ctx,b,index,slots,card,groups,explicit=null){
+function clearVersion2ProductArtwork(ctx,b,index,slots,card,groups,explicit=null,artwork=null){
  let left=b.x-32,top=b.y-32,right=b.x+b.w+32,bottom=b.y+b.h+32;
  if(explicit){[left,top]=explicit;right=Math.max(b.x+b.w,left+explicit[2]);bottom=Math.max(b.y+b.h,top+explicit[3]);left=Math.min(left,b.x);top=Math.min(top,b.y)}
  else {
@@ -72,6 +72,52 @@ function clearVersion2ProductArtwork(ctx,b,index,slots,card,groups,explicit=null
   left=Math.max(left,panel*3508/3);right=Math.min(right,(panel+1)*3508/3);
  }
  left=Math.max(0,left);top=Math.max(0,top);right=Math.min(3508,right);bottom=Math.min(2480,bottom);
- ctx.save();ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.fillStyle='#fff';
+ ctx.save();ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.fillStyle=version2CardBackground(ctx,artwork,b);
  ctx.fillRect(left,top,right-left,bottom-top);ctx.restore();
+}
+
+// Sample the original card gutters, not the replacement image. Cache a small
+// source bitmap and the sampled colors so edits and high-resolution exports agree.
+const version2BackgroundCache=new WeakMap();
+function version2CardBackground(ctx,artwork,b){
+ if(!artwork)return '#fff';
+ let source=version2BackgroundCache.get(artwork);
+ if(!source){
+  const sample=document.createElement('canvas');sample.width=877;sample.height=620;
+  const sampling=sample.getContext('2d',{willReadFrequently:true});
+  sampling.drawImage(artwork,0,0,877,620);
+  let pixels;try{pixels=sampling.getImageData(0,0,877,620)?.data}catch{return '#fff'}
+  if(!pixels)return '#fff';
+  source={pixels,colors:new Map()};
+  version2BackgroundCache.set(artwork,source);
+ }
+ const key=[b.x,b.y,b.w,b.h].join(',');let colors=source.colors.get(key);
+ if(!colors){
+  colors=[0.15,0.5,0.85].map(level=>{
+   const bins=new Map();
+   for(const side of [0.025,0.055,0.945,0.975])for(let offset=-8;offset<=8;offset++){
+    const x=Math.max(0,Math.min(876,Math.round((b.x+b.w*side)/4)));
+    const y=Math.max(0,Math.min(619,Math.round((b.y+b.h*level)/4)+offset));
+    const i=(y*877+x)*4,r=source.pixels[i],g=source.pixels[i+1],blue=source.pixels[i+2];
+    // Exclude text, red price badges, and strongly colored product edges.
+    if(Math.min(r,g,blue)<155||Math.max(r,g,blue)-Math.min(r,g,blue)>85)continue;
+    const bucket=[r>>4,g>>4,blue>>4].join(',');
+    const bin=bins.get(bucket)||{count:0,r:0,g:0,b:0};bin.count++;bin.r+=r;bin.g+=g;bin.b+=blue;bins.set(bucket,bin);
+   }
+   const best=[...bins.values()].sort((a,b)=>b.count-a.count)[0];
+   return best?[best.r,best.g,best.b].map(v=>Math.round(v/best.count)):null;
+  });
+  const fallback=colors.find(Boolean)||[255,255,255];colors=colors.map(c=>c||fallback);
+  // A pale product can reach a gutter. Reject a single contaminated band when
+  // the other two independently agree on the card's background.
+  const distance=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]));
+  for(let i=0;i<3;i++){
+   const others=colors.filter((_,j)=>j!==i);
+   if(distance(others[0],others[1])<18&&others.every(c=>distance(c,colors[i])>35))colors[i]=others[0].map((v,j)=>Math.round((v+others[1][j])/2));
+  }
+  source.colors.set(key,colors);
+ }
+ const gradient=ctx.createLinearGradient(0,b.y,0,b.y+b.h);
+ colors.forEach((color,i)=>gradient.addColorStop(i/2,'rgb('+color.join(',')+')'));
+ return gradient;
 }

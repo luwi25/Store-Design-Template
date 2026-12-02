@@ -39,9 +39,8 @@ async function welmartV2BackCanvas({width=3508,height=2480}={}){
   for(let column=0;column<5;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
    const b={x:(group.panel?[1217,1440,1663,1884,2105]:[47,270,491,712,934])[column],y:group.y,w:196,h:group.h};
-   clearVersion2ProductArtwork(ctx,b,index,slots,welmartV2BackCard,welmartV2BackGroups,null);
+   clearVersion2ProductArtwork(ctx,b,index,slots,welmartV2BackCard,welmartV2BackGroups,null,welmartV2BackArtwork);
    ctx.save();roundRect(ctx,b.x,b.y,b.w,b.h,24);ctx.clip();
-   ctx.fillStyle='#fff';ctx.fillRect(b.x,b.y,b.w,b.h);
 
    if(slot){
     const {size,lines,lineHeight}=homeCollectionNameLayout(ctx,product?.name||'Choose a product',b.w-24,26*textScale('name',slot));
