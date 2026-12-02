@@ -2,7 +2,19 @@
 const PESO_V2_BACK_ID='peso-v2-back';
 const PESO_V2_BACK_ART=__PESO_V2_BACK_ART__;
 const pesoV2BackSeeds=__PESO_V2_BACK_SEEDS__;
-const pesoV2BackGroups=[{"name": "Storage Units", "headerX": 60, "headerY": 537, "headerW": 1050, "boxes": [[62, 619, 200, 340], [285, 619, 200, 340], [505, 619, 200, 340], [725, 619, 200, 340], [937, 619, 200, 340]], "photoHeights": [180, 180, 180, 180, 180]}, {"name": "Houseware", "headerX": 60, "headerY": 1006, "headerW": 1050, "boxes": [[62, 1082, 200, 322], [285, 1082, 200, 322], [505, 1082, 200, 322], [725, 1082, 200, 322], [937, 1082, 200, 322]], "photoHeights": [175, 175, 175, 175, 175]}, {"name": "Kitchenware & Tableware", "headerX": 60, "headerY": 1444, "headerW": 1050, "boxes": [[62, 1520, 200, 245], [285, 1520, 200, 245], [505, 1520, 200, 245], [725, 1520, 200, 245], [937, 1520, 200, 245]], "photoHeights": [125, 125, 125, 125, 125]}, {"name": "Electric Fan", "headerX": 60, "headerY": 1805, "headerW": 1050, "boxes": [[62, 1874, 200, 252], [285, 1874, 200, 252], [505, 1874, 200, 252], [725, 1874, 200, 252], [937, 1874, 200, 252]], "photoHeights": [142, 142, 142, 142, 142]}, {"name": "Plasticware", "headerX": 60, "headerY": 2162, "headerW": 1050, "boxes": [[62, 2236, 200, 213], [285, 2236, 200, 213], [505, 2236, 200, 213], [725, 2236, 200, 213], [937, 2236, 200, 213]], "photoHeights": [108, 108, 108, 108, 108]}, {"name": "Storage Units", "headerX": 1230, "headerY": 427, "headerW": 1050, "boxes": [[1214, 508, 200, 369], [1440, 508, 200, 369], [1660, 508, 200, 369], [1883, 508, 200, 369], [2100, 508, 200, 369]], "photoHeights": [197, 197, 197, 197, 197]}, {"name": "Houseware", "headerX": 1230, "headerY": 925, "headerW": 1050, "boxes": [[1214, 1005, 200, 329], [1440, 1005, 200, 329], [1660, 1005, 200, 329], [1883, 1005, 200, 329], [2100, 1005, 200, 329]], "photoHeights": [196, 196, 196, 196, 196]}, {"name": "Kitchenware & Tableware", "headerX": 1230, "headerY": 1386, "headerW": 1050, "boxes": [[1214, 1458, 200, 303], [1440, 1458, 200, 303], [1660, 1458, 200, 303], [1883, 1458, 200, 303], [2100, 1458, 200, 303]], "photoHeights": [174, 174, 174, 174, 174]}, {"name": "Electric Fan", "headerX": 1230, "headerY": 1804, "headerW": 1050, "boxes": [[1214, 1869, 200, 259], [1440, 1869, 200, 259], [1660, 1869, 200, 259], [1883, 1869, 200, 259], [2100, 1869, 200, 259]], "photoHeights": [142, 142, 142, 142, 142]}, {"name": "Plasticware", "headerX": 1230, "headerY": 2163, "headerW": 1050, "boxes": [[1214, 2233, 200, 215], [1440, 2233, 200, 215], [1660, 2233, 200, 215], [1883, 2233, 200, 215], [2100, 2233, 200, 215]], "photoHeights": [111, 111, 111, 111, 111]}].map((group,index)=>({...group,items:pesoV2BackSeeds.filter(p=>p.group===index).map(p=>[p.name,p.price])}));
+// Each category is one shared panel, not five independently framed cards.
+const pesoV2BackPanels=[
+ [35,518,1098,455],[35,984,1098,434],[35,1426,1098,355],
+ [35,1789,1098,350],[35,2148,1098,319],[1187,407,1132,484],
+ [1187,902,1132,447],[1187,1362,1132,414],[1187,1782,1132,354],
+ [1187,2143,1132,323]
+].map(([x,y,w,h])=>({x,y,w,h,headerH:84,radius:45}));
+const pesoV2BackGroups=[{"name": "Storage Units", "headerX": 60, "headerY": 537, "headerW": 1050, "boxes": [[62, 619, 200, 340], [285, 619, 200, 340], [505, 619, 200, 340], [725, 619, 200, 340], [937, 619, 200, 340]], "photoHeights": [180, 180, 180, 180, 180]}, {"name": "Houseware", "headerX": 60, "headerY": 1006, "headerW": 1050, "boxes": [[62, 1082, 200, 322], [285, 1082, 200, 322], [505, 1082, 200, 322], [725, 1082, 200, 322], [937, 1082, 200, 322]], "photoHeights": [175, 175, 175, 175, 175]}, {"name": "Kitchenware & Tableware", "headerX": 60, "headerY": 1444, "headerW": 1050, "boxes": [[62, 1520, 200, 245], [285, 1520, 200, 245], [505, 1520, 200, 245], [725, 1520, 200, 245], [937, 1520, 200, 245]], "photoHeights": [125, 125, 125, 125, 125]}, {"name": "Electric Fan", "headerX": 60, "headerY": 1805, "headerW": 1050, "boxes": [[62, 1874, 200, 252], [285, 1874, 200, 252], [505, 1874, 200, 252], [725, 1874, 200, 252], [937, 1874, 200, 252]], "photoHeights": [142, 142, 142, 142, 142]}, {"name": "Plasticware", "headerX": 60, "headerY": 2162, "headerW": 1050, "boxes": [[62, 2236, 200, 213], [285, 2236, 200, 213], [505, 2236, 200, 213], [725, 2236, 200, 213], [937, 2236, 200, 213]], "photoHeights": [108, 108, 108, 108, 108]}, {"name": "Storage Units", "headerX": 1230, "headerY": 427, "headerW": 1050, "boxes": [[1214, 508, 200, 369], [1440, 508, 200, 369], [1660, 508, 200, 369], [1883, 508, 200, 369], [2100, 508, 200, 369]], "photoHeights": [197, 197, 197, 197, 197]}, {"name": "Houseware", "headerX": 1230, "headerY": 925, "headerW": 1050, "boxes": [[1214, 1005, 200, 329], [1440, 1005, 200, 329], [1660, 1005, 200, 329], [1883, 1005, 200, 329], [2100, 1005, 200, 329]], "photoHeights": [196, 196, 196, 196, 196]}, {"name": "Kitchenware & Tableware", "headerX": 1230, "headerY": 1386, "headerW": 1050, "boxes": [[1214, 1458, 200, 303], [1440, 1458, 200, 303], [1660, 1458, 200, 303], [1883, 1458, 200, 303], [2100, 1458, 200, 303]], "photoHeights": [174, 174, 174, 174, 174]}, {"name": "Electric Fan", "headerX": 1230, "headerY": 1804, "headerW": 1050, "boxes": [[1214, 1869, 200, 259], [1440, 1869, 200, 259], [1660, 1869, 200, 259], [1883, 1869, 200, 259], [2100, 1869, 200, 259]], "photoHeights": [142, 142, 142, 142, 142]}, {"name": "Plasticware", "headerX": 1230, "headerY": 2163, "headerW": 1050, "boxes": [[1214, 2233, 200, 215], [1440, 2233, 200, 215], [1660, 2233, 200, 215], [1883, 2233, 200, 215], [2100, 2233, 200, 215]], "photoHeights": [111, 111, 111, 111, 111]}].map((group,index)=>{
+ const panel=pesoV2BackPanels[index],padding=20,gap=14,w=(panel.w-padding*2-gap*4)/5;
+ return {...group,sourceBoxes:group.boxes,panel,headerX:panel.x+20,headerY:panel.y+8,headerW:panel.w-40,
+  boxes:Array.from({length:5},(_,column)=>[panel.x+padding+column*(w+gap),panel.y+panel.headerH+12,w,panel.h-panel.headerH-28]),
+  items:pesoV2BackSeeds.filter(p=>p.group===index).map(p=>[p.name,p.price])};
+});
 let pesoV2BackArtwork=null;
 function pesoV2BackState(){
  if(!state.pesoV2Back)state.pesoV2Back={slots:pesoV2BackSeeds.map((p,index)=>({productId:state.catalogAliases?.[p.id]||p.id,group:p.group,discountPercent:0}))};
@@ -34,57 +46,59 @@ async function pesoV2BackCanvas({width=3508,height=2480}={}){
  const slots=pesoV2BackState().slots;
  const photos=await Promise.all(slots.map(async slot=>{try{const src=slot.image||productFor(slot)?.image;return src?await loadCanvasImage(src):null}catch{return null}}));
  pesoV2BackGroups.forEach((group,groupIndex)=>{
-  drawPesoV2BackHeader(ctx,group,groupIndex);
-  ctx.fillStyle='#fff';const first=group.boxes[0];ctx.fillRect(groupIndex<5?52:1207,first[1]-5,groupIndex<5?1069:1095,first[3]+10);
+  drawPesoV2BackPanel(ctx,group,groupIndex);
   const indices=slots.map((slot,index)=>slot.group===groupIndex?index:-1).filter(index=>index>=0);
-  for(let column=0;column<indices.length;column++){
-   const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
-   const b=pesoV2BackCard(index),large=false;
-   const interior=clearVersion2ProductArtwork(ctx,b,index,slots,pesoV2BackCard,pesoV2BackGroups,null,pesoV2BackArtwork,PESO_V2_BACK_ID);
-   ctx.save();clipVersion2CardInterior(ctx,interior);
-
-   if(slot){
-    const {size,lines,lineHeight}=homeCollectionNameLayout(ctx,product?.name||'Choose a product',b.w-24,(large?44:26)*textScale('name',slot));
-    const priceSize=(large?60:43)*textScale('sale',slot),priceBaseline=b.y+b.h-30;
-    const nameBaseline=priceBaseline-priceSize-5-(lines.length-1)*lineHeight;
-    const photoH=Math.max(1,nameBaseline-size-b.y-12),im=photos[index];
-    if(!im&&product?.name===pesoV2BackSeeds[index]?.name){
-     const seed=pesoV2BackSeeds[index],matches=slot.productId===(state.catalogAliases?.[seed.id]||seed.id);
-     if(matches){const sourceH=group.photoHeights[column],scale=Math.min((b.w-16)/b.w,photoH/sourceH);ctx.drawImage(pesoV2BackArtwork,b.x,b.y,b.w,sourceH,b.x+(b.w-b.w*scale)/2,b.y+7+(photoH-sourceH*scale)/2,b.w*scale,sourceH*scale)}
-    }
-    if(im){
-     const scale=Math.min((b.w-16)/im.width,photoH/im.height);
-     ctx.save();roundRect(ctx,b.x+8,b.y+7,b.w-16,photoH,10);ctx.clip();
-     ctx.drawImage(im,b.x+(b.w-im.width*scale)/2,b.y+7+(photoH-im.height*scale)/2,im.width*scale,im.height*scale);ctx.restore();
-    }
-    ctx.textAlign='center';ctx.fillStyle='#080808';ctx.font=`800 ${size}px Outfit, Arial, sans-serif`;
-    lines.forEach((line,i)=>ctx.fillText(line,b.x+b.w/2,nameBaseline+i*lineHeight,b.w-20));
-    if(product){ctx.fillStyle='#d00000';roundRect(ctx,b.x+12,priceBaseline-priceSize+2,b.w-24,priceSize+10,24);ctx.fill();ctx.font=`800 ${priceSize}px Outfit, Arial, sans-serif`;ctx.fillStyle='#fff';ctx.fillText(Number(product.price)>0?money(salePrice(product,slot)):'\u20b10.00',b.x+b.w/2,priceBaseline,b.w-20)}
+  const layouts=indices.map(index=>{
+   const slot=slots[index],b=pesoV2BackCard(index),product=productFor(slot);
+   const name=homeCollectionNameLayout(ctx,product?.name||'Choose a product',b.w-16,26*textScale('name',slot));
+   const priceSize=Math.min(43*textScale('sale',slot),b.w*.3),priceBaseline=b.y+b.h-16;
+   const nameBaseline=priceBaseline-priceSize-14-(name.lines.length-1)*name.lineHeight;
+   return {slot,b,product,name,priceSize,priceBaseline,nameBaseline};
+  });
+  const photoH=Math.max(1,Math.min(...layouts.map(l=>l.nameBaseline-l.name.size-l.b.y-14)));
+  layouts.forEach(({slot,b,product,name,priceSize,priceBaseline,nameBaseline},column)=>{
+   const index=indices[column],im=photos[index];
+   ctx.save();ctx.beginPath();ctx.rect(b.x,b.y,b.w,b.h);ctx.clip();
+   if(im){
+    const scale=Math.min((b.w-12)/im.width,photoH/im.height);
+    ctx.drawImage(im,b.x+(b.w-im.width*scale)/2,b.y+(photoH-im.height*scale)/2,im.width*scale,im.height*scale);
+   }else if(product?.name===pesoV2BackSeeds[index]?.name&&slot.productId===(state.catalogAliases?.[pesoV2BackSeeds[index].id]||pesoV2BackSeeds[index].id)){
+    const [sx,sy,sw]=group.sourceBoxes[column],sh=group.photoHeights[column],scale=Math.min((b.w-12)/sw,photoH/sh);
+    ctx.drawImage(pesoV2BackArtwork,sx,sy,sw,sh,b.x+(b.w-sw*scale)/2,b.y+(photoH-sh*scale)/2,sw*scale,sh*scale);
+   }
+   ctx.textAlign='center';ctx.fillStyle='#080808';ctx.font=`800 ${name.size}px Outfit, Arial, sans-serif`;
+   name.lines.forEach((line,i)=>ctx.fillText(line,b.x+b.w/2,nameBaseline+i*name.lineHeight,b.w-16));
+   if(product){
+    ctx.fillStyle='#d00000';roundRect(ctx,b.x+8,priceBaseline-priceSize+2,b.w-16,priceSize+10,24);ctx.fill();
+    ctx.font=`800 ${priceSize}px Outfit, Arial, sans-serif`;ctx.fillStyle='#fff';
+    ctx.fillText(Number(product.price)>0?money(salePrice(product,slot)):'\u20b10.00',b.x+b.w/2,priceBaseline,b.w-24);
    }
    ctx.restore();
-  }
+  });
  });
- restoreVersion2CardBorders(ctx,PESO_V2_BACK_ID);
  return canvas;
 }
 
 function pesoV2BackLabel(index){return pesoV2BackState().groupNames[index]?.trim()||pesoV2BackGroups[index].name}
-// Original letter bounds (including italic overhang), in artwork coordinates.
-// Clear the baked-in name with an empty slice of the same blue bar; the bar's
-// rounded white border stays untouched, even when the new label is shorter.
-const pesoV2BackHeaderTextBounds=[
- [78,538,444,52],[78,1003,375,51],[77,1442,811,49],
- [78,1803,384,48],[83,2161,376,44],[1230,426,464,57],
- [1231,920,374,51],[1231,1379,813,48],[1230,1795,395,51],
- [1231,2156,372,48]
-];
-function drawPesoV2BackHeader(ctx,group,index){
- if(pesoV2BackLabel(index)===group.name)return;
- const [x,y,w,h]=pesoV2BackHeaderTextBounds[index];
+// Repaint the entire panel so neither old photos nor text can survive in gutters.
+// The original surrounding artwork and panel shadow remain outside this clip.
+function drawPesoV2BackPanel(ctx,group,index){
+ const p=group.panel;
  ctx.save();ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
- ctx.drawImage(pesoV2BackArtwork,group.headerX+group.headerW-60,y,1,h,x,y,w,h);
- ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`italic 800 ${52}px Outfit, Arial, sans-serif`;
- ctx.fillText(pesoV2BackLabel(index).toUpperCase(),group.headerX+group.headerW/2,group.headerY+35,group.headerW-30);ctx.restore();
+ roundRect(ctx,p.x,p.y,p.w,p.h,p.radius);ctx.clip();
+ ctx.fillStyle='#fff';ctx.fillRect(p.x,p.y,p.w,p.h);
+ drawPesoV2BackHeader(ctx,group,index);
+ ctx.restore();
+ ctx.save();ctx.strokeStyle='#fff';ctx.lineWidth=8;
+ roundRect(ctx,p.x+4,p.y+4,p.w-8,p.h-8,p.radius-4);ctx.stroke();ctx.restore();
+}
+function drawPesoV2BackHeader(ctx,group,index){
+ const p=group.panel;
+ ctx.save();roundRect(ctx,p.x,p.y,p.w,p.h,p.radius);ctx.clip();
+ const blue=ctx.createLinearGradient(0,p.y,0,p.y+p.headerH);blue.addColorStop(0,'#0757b4');blue.addColorStop(1,'#003b91');
+ ctx.fillStyle=blue;ctx.fillRect(p.x,p.y,p.w,p.headerH);
+ ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='italic 800 52px Outfit, Arial, sans-serif';
+ ctx.fillText(pesoV2BackLabel(index).toUpperCase(),p.x+p.w/2,p.y+p.headerH/2+2,p.w-64);ctx.restore();
 }
 
 function syncPesoV2BackControls(){

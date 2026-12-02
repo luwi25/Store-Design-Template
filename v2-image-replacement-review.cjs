@@ -1,5 +1,6 @@
 const fs=require('fs'),borders=JSON.parse(fs.readFileSync('v2-card-borders.json','utf8')),assert=require('assert/strict'),{JSDOM}=require('jsdom');
-const files=fs.readdirSync('.').filter(f=>/-v2-(front|back)\.js$/.test(f));
+// Pesoplus Back uses shared panels; peso-heading-pixel-review.cjs covers its clearing and layout.
+const files=fs.readdirSync('.').filter(f=>/-v2-(front|back)\.js$/.test(f)&&f!=='peso-v2-back.js');
 const cases=files.map(f=>{const s=fs.readFileSync(f,'utf8');const prefix=s.match(/function (\w+)Card\(index\)/)[1],id=s.match(/const (\w+_ID)=/)[1];assert(s.includes('clearVersion2ProductArtwork(ctx,b,index,slots,'),f);return `{id:${id},canvas:${prefix}Canvas,card:${prefix}Card,state:${prefix}State}`});
 (async()=>{
 const dom=new JSDOM(fs.readFileSync('public/index.html','utf8'),{url:'https://example.test/',runScripts:'outside-only',pretendToBeVisual:true}),w=dom.window;
