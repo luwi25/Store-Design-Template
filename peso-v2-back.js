@@ -69,10 +69,24 @@ async function pesoV2BackCanvas({width=3508,height=2480}={}){
 }
 
 function pesoV2BackLabel(index){return pesoV2BackState().groupNames[index]?.trim()||pesoV2BackGroups[index].name}
+// Original letter bounds (including italic overhang), in artwork coordinates.
+// Clear the baked-in name with an empty slice of the same blue bar; the bar's
+// rounded white border stays untouched, even when the new label is shorter.
+const pesoV2BackHeaderTextBounds=[
+ [78,538,444,52],[78,1003,375,51],[77,1442,811,49],
+ [78,1803,384,48],[83,2161,376,44],[1230,426,464,57],
+ [1231,920,374,51],[1231,1379,813,48],[1230,1795,395,51],
+ [1231,2156,372,48]
+];
 function drawPesoV2BackHeader(ctx,group,index){
  if(pesoV2BackLabel(index)===group.name)return;
- ctx.save();ctx.fillStyle='#003b91';roundRect(ctx,group.headerX,group.headerY,group.headerW,70,40);ctx.fill();ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`italic 800 ${52}px Outfit, Arial, sans-serif`;ctx.fillText(pesoV2BackLabel(index).toUpperCase(),group.headerX+group.headerW/2,group.headerY+(35),group.headerW-30);ctx.restore();
+ const [x,y,w,h]=pesoV2BackHeaderTextBounds[index];
+ ctx.save();ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+ ctx.drawImage(pesoV2BackArtwork,group.headerX+group.headerW-60,y,1,h,x,y,w,h);
+ ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`italic 800 ${52}px Outfit, Arial, sans-serif`;
+ ctx.fillText(pesoV2BackLabel(index).toUpperCase(),group.headerX+group.headerW/2,group.headerY+35,group.headerW-30);ctx.restore();
 }
+
 function syncPesoV2BackControls(){
  let panel=$('pesoV2BackCategoryControls');
  if(!panel){
