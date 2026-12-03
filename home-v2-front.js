@@ -36,7 +36,6 @@ async function homeV2FrontCanvas({width=3508,height=2480}={}){
  const slots=homeV2FrontState().slots;
  const photos=await Promise.all(slots.map(async slot=>{try{const src=slot.image||productFor(slot)?.image;return src?await loadCanvasImage(src):null}catch{return null}}));
  homeV2FrontGroups.forEach((group,groupIndex)=>{
-  drawHomeV2FrontHeader(ctx,group,groupIndex);
   const indices=slots.map((slot,index)=>slot.group===groupIndex?index:-1).filter(index=>index>=0);
   for(let column=0;column<indices.length;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
@@ -62,21 +61,15 @@ async function homeV2FrontCanvas({width=3508,height=2480}={}){
   }
  });
  restoreVersion2CardBorders(ctx,HOME_V2_FRONT_ID);
+ homeV2FrontGroups.forEach((group,index)=>drawHomeV2FrontHeader(ctx,group,index));
  return canvas;
 }
 
 function homeV2FrontLabel(index){return homeV2FrontState().groupNames[index]?.trim()||homeV2FrontGroups[index].name}
 function drawHomeV2FrontHeader(ctx,group,index){
- if(index===7)return;
- if(index>=5){ctx.save();ctx.fillStyle='#003395';roundRect(ctx,1225,group.headerY+4,1065,112,50);ctx.fill();ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='italic 800 78px Outfit, Arial, sans-serif';ctx.fillText(homeV2FrontLabel(index).toUpperCase(),1742,group.headerY+60,1030);ctx.restore();return}
- ctx.save();ctx.translate(group.panel*1172,0);ctx.fillStyle='#f45a00';roundRect(ctx,28,group.headerY,1116,77,30);ctx.fill();
- const title=homeV2FrontLabel(index).toUpperCase();let size=43;
- ctx.textAlign='left';ctx.textBaseline='middle';ctx.font=`800 ${size}px Outfit, Arial, sans-serif`;
- while(ctx.measureText(title).width>1060&&size>16){size--;ctx.font=`800 ${size}px Outfit, Arial, sans-serif`}
- ctx.fillStyle='#ffffff';ctx.fillText(title,48,group.headerY+38,1060);
- const start=48+ctx.measureText(title).width+18;
- if(start<1100){ctx.strokeStyle='#ffed00';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(start,group.headerY+38);ctx.lineTo(1118,group.headerY+38);ctx.stroke()}
- ctx.restore();
+ const label=homeV2FrontLabel(index);
+ if(label===group.name)return;
+ drawVersion2CategoryHeading(ctx,HOME_V2_FRONT_ID,index,homeV2FrontArtwork,label);
 }
 function syncHomeV2FrontControls(){
  let panel=$('homeV2FrontCategoryControls');

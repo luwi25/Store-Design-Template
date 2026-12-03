@@ -36,7 +36,6 @@ async function alkeiaV2FrontCanvas({width=3508,height=2480}={}){
  const slots=alkeiaV2FrontState().slots;
  const photos=await Promise.all(slots.map(async slot=>{try{const src=slot.image||productFor(slot)?.image;return src?await loadCanvasImage(src):null}catch{return null}}));
  alkeiaV2FrontGroups.forEach((group,groupIndex)=>{
-  drawAlkeiaV2FrontHeader(ctx,group,groupIndex);
   const indices=slots.map((slot,index)=>slot.group===groupIndex?index:-1).filter(index=>index>=0);
   for(let column=0;column<5;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
@@ -62,20 +61,15 @@ async function alkeiaV2FrontCanvas({width=3508,height=2480}={}){
   }
  });
  restoreVersion2CardBorders(ctx,ALKEIA_V2_FRONT_ID);
+ alkeiaV2FrontGroups.forEach((group,index)=>drawAlkeiaV2FrontHeader(ctx,group,index));
  return canvas;
 }
 
 function alkeiaV2FrontLabel(index){return alkeiaV2FrontState().groupNames[index]?.trim()||alkeiaV2FrontGroups[index].name}
 function drawAlkeiaV2FrontHeader(ctx,group,index){
- if(index>=5){ctx.save();ctx.fillStyle='#ae0000';roundRect(ctx,1207,group.headerY+4,1070,101,45);ctx.fill();ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='italic 800 78px Outfit, Arial, sans-serif';ctx.fillText(alkeiaV2FrontLabel(index).toUpperCase(),1742,group.headerY+55,1030);ctx.restore();return}
- ctx.save();ctx.translate(group.panel*1172,0);ctx.fillStyle='#f45a00';roundRect(ctx,28,group.headerY,1116,69,30);ctx.fill();
- const title=alkeiaV2FrontLabel(index).toUpperCase();let size=43;
- ctx.textAlign='left';ctx.textBaseline='middle';ctx.font=`800 ${size}px Outfit, Arial, sans-serif`;
- while(ctx.measureText(title).width>1060&&size>16){size--;ctx.font=`800 ${size}px Outfit, Arial, sans-serif`}
- ctx.fillStyle='#ffffff';ctx.fillText(title,48,group.headerY+34,1060);
- const start=48+ctx.measureText(title).width+18;
- if(start<1100){ctx.strokeStyle='#ffed00';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(start,group.headerY+34);ctx.lineTo(1118,group.headerY+34);ctx.stroke()}
- ctx.restore();
+ const label=alkeiaV2FrontLabel(index);
+ if(label===group.name)return;
+ drawVersion2CategoryHeading(ctx,ALKEIA_V2_FRONT_ID,index,alkeiaV2FrontArtwork,label);
 }
 function syncAlkeiaV2FrontControls(){
  let panel=$('alkeiaV2FrontCategoryControls');

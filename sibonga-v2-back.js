@@ -34,7 +34,6 @@ async function sibongaV2BackCanvas({width=3508,height=2480}={}){
  const slots=sibongaV2BackState().slots;
  const photos=await Promise.all(slots.map(async slot=>{try{const src=slot.image||productFor(slot)?.image;return src?await loadCanvasImage(src):null}catch{return null}}));
  sibongaV2BackGroups.forEach((group,groupIndex)=>{
-  drawSibongaV2BackHeader(ctx,group,groupIndex);
   const indices=slots.map((slot,index)=>slot.group===groupIndex?index:-1).filter(index=>index>=0);
   for(let column=0;column<indices.length;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
@@ -66,13 +65,15 @@ async function sibongaV2BackCanvas({width=3508,height=2480}={}){
   }
  });
  restoreVersion2CardBorders(ctx,SIBONGA_V2_BACK_ID);
+ sibongaV2BackGroups.forEach((group,index)=>drawSibongaV2BackHeader(ctx,group,index));
  return canvas;
 }
 
 function sibongaV2BackLabel(index){return sibongaV2BackState().groupNames[index]?.trim()||sibongaV2BackGroups[index].name}
 function drawSibongaV2BackHeader(ctx,group,index){
- if(sibongaV2BackLabel(index)===group.name)return;
- ctx.save();ctx.fillStyle=(index%2===0?'#c60014':'#003395');roundRect(ctx,group.headerX,group.headerY,group.headerW,group.headerH||70,40);ctx.fill();ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`italic 800 ${52}px Outfit, Arial, sans-serif`;ctx.fillText(sibongaV2BackLabel(index).toUpperCase(),group.headerX+group.headerW/2,group.headerY+(group.headerH||70)/2,group.headerW-30);ctx.restore();
+ const label=sibongaV2BackLabel(index);
+ if(label===group.name)return;
+ drawVersion2CategoryHeading(ctx,SIBONGA_V2_BACK_ID,index,sibongaV2BackArtwork,label);
 }
 function syncSibongaV2BackControls(){
  let panel=$('sibongaV2BackCategoryControls');

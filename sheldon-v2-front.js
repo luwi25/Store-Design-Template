@@ -34,7 +34,6 @@ async function sheldonV2FrontCanvas({width=3508,height=2480}={}){
  const slots=sheldonV2FrontState().slots;
  const photos=await Promise.all(slots.map(async slot=>{try{const src=slot.image||productFor(slot)?.image;return src?await loadCanvasImage(src):null}catch{return null}}));
  sheldonV2FrontGroups.forEach((group,groupIndex)=>{
-  drawSheldonV2FrontHeader(ctx,group,groupIndex);
   const indices=slots.map((slot,index)=>slot.group===groupIndex?index:-1).filter(index=>index>=0);
   for(let column=0;column<indices.length;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
@@ -66,13 +65,15 @@ async function sheldonV2FrontCanvas({width=3508,height=2480}={}){
   }
  });
  restoreVersion2CardBorders(ctx,SHELDON_V2_FRONT_ID);
+ sheldonV2FrontGroups.forEach((group,index)=>drawSheldonV2FrontHeader(ctx,group,index));
  return canvas;
 }
 
 function sheldonV2FrontLabel(index){return sheldonV2FrontState().groupNames[index]?.trim()||sheldonV2FrontGroups[index].name}
 function drawSheldonV2FrontHeader(ctx,group,index){
- if(sheldonV2FrontLabel(index)===group.name)return;
- ctx.save();ctx.fillStyle='#a60000';roundRect(ctx,group.headerX,group.headerY,group.headerW,group.headerH||70,40);ctx.fill();ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`italic 800 ${52}px Outfit, Arial, sans-serif`;ctx.fillText(sheldonV2FrontLabel(index).toUpperCase(),group.headerX+group.headerW/2,group.headerY+(group.headerH||70)/2,group.headerW-30);ctx.restore();
+ const label=sheldonV2FrontLabel(index);
+ if(label===group.name)return;
+ drawVersion2CategoryHeading(ctx,SHELDON_V2_FRONT_ID,index,sheldonV2FrontArtwork,label);
 }
 function syncSheldonV2FrontControls(){
  let panel=$('sheldonV2FrontCategoryControls');

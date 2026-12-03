@@ -34,7 +34,6 @@ async function oneplusV2BackCanvas({width=3508,height=2480}={}){
  const slots=oneplusV2BackState().slots;
  const photos=await Promise.all(slots.map(async slot=>{try{const src=slot.image||productFor(slot)?.image;return src?await loadCanvasImage(src):null}catch{return null}}));
  oneplusV2BackGroups.forEach((group,groupIndex)=>{
-  drawOneplusV2BackHeader(ctx,group,groupIndex);
   const indices=slots.map((slot,index)=>slot.group===groupIndex?index:-1).filter(index=>index>=0);
   for(let column=0;column<indices.length;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
@@ -64,13 +63,15 @@ async function oneplusV2BackCanvas({width=3508,height=2480}={}){
   }
  });
  restoreVersion2CardBorders(ctx,ONEPLUS_V2_BACK_ID);
+ oneplusV2BackGroups.forEach((group,index)=>drawOneplusV2BackHeader(ctx,group,index));
  return canvas;
 }
 
 function oneplusV2BackLabel(index){return oneplusV2BackState().groupNames[index]?.trim()||oneplusV2BackGroups[index].name}
 function drawOneplusV2BackHeader(ctx,group,index){
- if(oneplusV2BackLabel(index)===group.name)return;
- ctx.save();ctx.fillStyle='#b00000';roundRect(ctx,group.headerX,group.headerY,group.headerW,70,40);ctx.fill();ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`italic 800 ${52}px Outfit, Arial, sans-serif`;ctx.fillText(oneplusV2BackLabel(index).toUpperCase(),group.headerX+group.headerW/2,group.headerY+(35),group.headerW-30);ctx.restore();
+ const label=oneplusV2BackLabel(index);
+ if(label===group.name)return;
+ drawVersion2CategoryHeading(ctx,ONEPLUS_V2_BACK_ID,index,oneplusV2BackArtwork,label);
 }
 function syncOneplusV2BackControls(){
  let panel=$('oneplusV2BackCategoryControls');

@@ -34,7 +34,6 @@ async function welmartV2FrontCanvas({width=3508,height=2480}={}){
  const slots=welmartV2FrontState().slots;
  const photos=await Promise.all(slots.map(async slot=>{try{const src=slot.image||productFor(slot)?.image;return src?await loadCanvasImage(src):null}catch{return null}}));
  welmartV2FrontGroups.forEach((group,groupIndex)=>{
-  drawWelmartV2FrontHeader(ctx,group,groupIndex);
   const indices=slots.map((slot,index)=>slot.group===groupIndex?index:-1).filter(index=>index>=0);
   for(let column=0;column<indices.length;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
@@ -60,13 +59,15 @@ async function welmartV2FrontCanvas({width=3508,height=2480}={}){
   }
  });
  restoreVersion2CardBorders(ctx,WELMART_V2_FRONT_ID);
+ welmartV2FrontGroups.forEach((group,index)=>drawWelmartV2FrontHeader(ctx,group,index));
  return canvas;
 }
 
 function welmartV2FrontLabel(index){return welmartV2FrontState().groupNames[index]?.trim()||welmartV2FrontGroups[index].name}
 function drawWelmartV2FrontHeader(ctx,group,index){
- if(index===8||welmartV2FrontLabel(index)===group.name)return;
- ctx.save();ctx.fillStyle='#b00000';roundRect(ctx,group.headerX,group.headerY,group.headerW,index>=5?106:90,40);ctx.fill();ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`italic 800 ${index>=5?74:52}px Outfit, Arial, sans-serif`;ctx.fillText(welmartV2FrontLabel(index).toUpperCase(),group.headerX+group.headerW/2,group.headerY+(index>=5?53:45),group.headerW-30);ctx.restore();
+ const label=welmartV2FrontLabel(index);
+ if(label===group.name)return;
+ drawVersion2CategoryHeading(ctx,WELMART_V2_FRONT_ID,index,welmartV2FrontArtwork,label);
 }
 function syncWelmartV2FrontControls(){
  let panel=$('welmartV2FrontCategoryControls');

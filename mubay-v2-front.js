@@ -34,7 +34,6 @@ async function mubayV2FrontCanvas({width=3508,height=2480}={}){
  const slots=mubayV2FrontState().slots;
  const photos=await Promise.all(slots.map(async slot=>{try{const src=slot.image||productFor(slot)?.image;return src?await loadCanvasImage(src):null}catch{return null}}));
  mubayV2FrontGroups.forEach((group,groupIndex)=>{
-  drawMubayV2FrontHeader(ctx,group,groupIndex);
   const indices=slots.map((slot,index)=>slot.group===groupIndex?index:-1).filter(index=>index>=0);
   for(let column=0;column<indices.length;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
@@ -66,13 +65,15 @@ async function mubayV2FrontCanvas({width=3508,height=2480}={}){
   }
  });
  restoreVersion2CardBorders(ctx,MUBAY_V2_FRONT_ID);
+ mubayV2FrontGroups.forEach((group,index)=>drawMubayV2FrontHeader(ctx,group,index));
  return canvas;
 }
 
 function mubayV2FrontLabel(index){return mubayV2FrontState().groupNames[index]?.trim()||mubayV2FrontGroups[index].name}
 function drawMubayV2FrontHeader(ctx,group,index){
- if(mubayV2FrontLabel(index)===group.name)return;
- ctx.save();ctx.fillStyle='#bd161e';roundRect(ctx,group.headerX,group.headerY,group.headerW,group.headerH||70,40);ctx.fill();ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`italic 800 ${52}px Outfit, Arial, sans-serif`;ctx.fillText(mubayV2FrontLabel(index).toUpperCase(),group.headerX+group.headerW/2,group.headerY+(group.headerH||70)/2,group.headerW-30);ctx.restore();
+ const label=mubayV2FrontLabel(index);
+ if(label===group.name)return;
+ drawVersion2CategoryHeading(ctx,MUBAY_V2_FRONT_ID,index,mubayV2FrontArtwork,label);
 }
 function syncMubayV2FrontControls(){
  let panel=$('mubayV2FrontCategoryControls');

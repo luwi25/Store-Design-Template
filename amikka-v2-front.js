@@ -34,7 +34,6 @@ async function amikkaV2FrontCanvas({width=3508,height=2480}={}){
  const slots=amikkaV2FrontState().slots;
  const photos=await Promise.all(slots.map(async slot=>{try{const src=slot.image||productFor(slot)?.image;return src?await loadCanvasImage(src):null}catch{return null}}));
  amikkaV2FrontGroups.forEach((group,groupIndex)=>{
-  drawAmikkaV2FrontHeader(ctx,group,groupIndex);
   const indices=slots.map((slot,index)=>slot.group===groupIndex?index:-1).filter(index=>index>=0);
   for(let column=0;column<indices.length;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
@@ -66,13 +65,15 @@ async function amikkaV2FrontCanvas({width=3508,height=2480}={}){
   }
  });
  restoreVersion2CardBorders(ctx,AMIKKA_V2_FRONT_ID);
+ amikkaV2FrontGroups.forEach((group,index)=>drawAmikkaV2FrontHeader(ctx,group,index));
  return canvas;
 }
 
 function amikkaV2FrontLabel(index){return amikkaV2FrontState().groupNames[index]?.trim()||amikkaV2FrontGroups[index].name}
 function drawAmikkaV2FrontHeader(ctx,group,index){
- if(amikkaV2FrontLabel(index)===group.name)return;
- ctx.save();ctx.fillStyle=index>=4?'#303234':'#bd161e';roundRect(ctx,group.headerX,group.headerY,group.headerW,group.headerH||70,40);ctx.fill();ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`italic 800 ${52}px Outfit, Arial, sans-serif`;ctx.fillText(amikkaV2FrontLabel(index).toUpperCase(),group.headerX+group.headerW/2,group.headerY+(group.headerH||70)/2,group.headerW-30);ctx.restore();
+ const label=amikkaV2FrontLabel(index);
+ if(label===group.name)return;
+ drawVersion2CategoryHeading(ctx,AMIKKA_V2_FRONT_ID,index,amikkaV2FrontArtwork,label);
 }
 function syncAmikkaV2FrontControls(){
  let panel=$('amikkaV2FrontCategoryControls');

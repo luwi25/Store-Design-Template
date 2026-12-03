@@ -13,6 +13,7 @@ const source=[...w.document.querySelectorAll('script')].find(s=>s.textContent.in
 w.eval(source.replace('function roundRect(ctx,x,y,w,h,r){','function roundRect(ctx,x,y,w,h,r){ctx._rect=[x,y,w,h];').replace('window.flashSaleActions={','window.__v2Cases=['+cases.join(',')+'];window.flashSaleActions={'));await new Promise(r=>setTimeout(r,800));
 let total=0;
 for(const t of w.__v2Cases){
+ t.state().groupNames=t.state().groupNames.map(()=> 'Replacement heading');
  const slots=t.state().slots;for(const slot of slots)slot.image='transparent-replacement';
  const canvas=await t.canvas();const calls=canvas.calls;
  const clears=calls.filter(c=>c.type==='clear'&&c.op==='source-over');

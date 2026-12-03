@@ -157,3 +157,52 @@ function restoreVersion2CardBorders(ctx,templateId){
  }
  ctx.restore();version2ClearedRegions.delete(ctx);
 }
+
+// Reviewed masks cover the original category letters and their shadows, in
+// artwork coordinates. Reconstruct only those pixels; keep bar edges, icons,
+// rules and gradients outside the lettering intact. Pesoplus Back rebuilds its
+// shared panels separately and intentionally has no entry here.
+const version2HeadingMasks=__V2_HEADING_MASKS__;
+const version2HeadingCache=new WeakMap();
+function version2CleanHeading(artwork,templateId,index){
+ const mask=version2HeadingMasks[templateId]?.[index];
+ if(!mask||!artwork)return null;
+ let cache=version2HeadingCache.get(artwork);
+ if(!cache){cache=new Map();version2HeadingCache.set(artwork,cache)}
+ const key=templateId+':'+index;
+ if(cache.has(key))return cache.get(key);
+ const patch=document.createElement('canvas');patch.width=mask.w+4;patch.height=mask.h+4;
+ const sampling=patch.getContext('2d',{willReadFrequently:true});
+ const sx=(artwork.naturalWidth||artwork.width)/3508,sy=(artwork.naturalHeight||artwork.height)/2480;
+ sampling.drawImage(artwork,(mask.x-2)*sx,(mask.y-2)*sy,patch.width*sx,patch.height*sy,0,0,patch.width,patch.height);
+ const pixels=sampling.getImageData(0,0,patch.width,patch.height),original=pixels.data.slice();
+ mask.rows.forEach((spans,y)=>{
+  for(let j=0;j<spans.length;j+=2){
+   const left=spans[j]+2,right=spans[j+1]+2;
+   const a=((y+2)*patch.width+left-1)*4,b=((y+2)*patch.width+right)*4;
+   for(let x=left;x<right;x++){
+    const k=((y+2)*patch.width+x)*4,t=(x-left+1)/(right-left+1);
+    for(let c=0;c<3;c++)pixels.data[k+c]=Math.round(original[a+c]*(1-t)+original[b+c]*t);
+   }
+  }
+ });
+ sampling.putImageData(pixels,0,0);cache.set(key,patch);return patch;
+}
+function drawVersion2CategoryHeading(ctx,templateId,index,artwork,label){
+ const mask=version2HeadingMasks[templateId]?.[index];
+ const patch=version2CleanHeading(artwork,templateId,index);
+ if(!mask||!patch)return;
+ ctx.save();ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+ ctx.drawImage(patch,mask.x-2,mask.y-2);
+ // Fit inside the original lettering area, so long names cannot cover an icon,
+ // decorative rule, border or product row. Canvas transforms also scale exports.
+ ctx.beginPath();ctx.rect(mask.x,mask.y,mask.w,mask.h);ctx.clip();
+ ctx.fillStyle=mask.color;ctx.textAlign='center';ctx.textBaseline='middle';
+ let size=Math.min(mask.fontSize,mask.h-12);
+ const title=String(label).toUpperCase();
+ const font=()=>`${mask.italic?'italic ':''}800 ${size}px Outfit, Arial, sans-serif`;
+ ctx.font=font();
+ while(size>18&&ctx.measureText(title).width>mask.w-20){size--;ctx.font=font()}
+ ctx.fillText(title,mask.x+mask.w/2,mask.y+mask.h/2,mask.w-20);
+ ctx.restore();
+}

@@ -34,7 +34,6 @@ async function ginseyV2FrontCanvas({width=3508,height=2480}={}){
  const slots=ginseyV2FrontState().slots;
  const photos=await Promise.all(slots.map(async slot=>{try{const src=slot.image||productFor(slot)?.image;return src?await loadCanvasImage(src):null}catch{return null}}));
  ginseyV2FrontGroups.forEach((group,groupIndex)=>{
-  drawGinseyV2FrontHeader(ctx,group,groupIndex);
   const indices=slots.map((slot,index)=>slot.group===groupIndex?index:-1).filter(index=>index>=0);
   for(let column=0;column<3;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
@@ -60,20 +59,15 @@ async function ginseyV2FrontCanvas({width=3508,height=2480}={}){
   }
  });
  restoreVersion2CardBorders(ctx,GINSEY_V2_FRONT_ID);
+ ginseyV2FrontGroups.forEach((group,index)=>drawGinseyV2FrontHeader(ctx,group,index));
  return canvas;
 }
 
 function ginseyV2FrontLabel(index){return ginseyV2FrontState().groupNames[index]?.trim()||ginseyV2FrontGroups[index].name}
 function drawGinseyV2FrontHeader(ctx,group,index){
- if(ginseyV2FrontLabel(index)===group.name)return;
- ctx.save();ctx.translate(group.panel*1172,0);ctx.fillStyle='#b00013';roundRect(ctx,59,group.headerY,1050,76,35);ctx.fill();
- const title=ginseyV2FrontLabel(index).toUpperCase();let size=43;
- ctx.textAlign='left';ctx.textBaseline='middle';ctx.font=`800 ${size}px Outfit, Arial, sans-serif`;
- while(ctx.measureText(title).width>1060&&size>16){size--;ctx.font=`800 ${size}px Outfit, Arial, sans-serif`}
- ctx.fillStyle='#ffffff';ctx.fillText(title,85,group.headerY+36,1060);
- const start=85+ctx.measureText(title).width+18;
- if(start<1100){ctx.strokeStyle='#ffed00';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(start,group.headerY+36);ctx.lineTo(1080,group.headerY+36);ctx.stroke()}
- ctx.restore();
+ const label=ginseyV2FrontLabel(index);
+ if(label===group.name)return;
+ drawVersion2CategoryHeading(ctx,GINSEY_V2_FRONT_ID,index,ginseyV2FrontArtwork,label);
 }
 function syncGinseyV2FrontControls(){
  let panel=$('ginseyV2FrontCategoryControls');

@@ -34,7 +34,6 @@ async function ktalibonV2FrontCanvas({width=3508,height=2480}={}){
  const slots=ktalibonV2FrontState().slots;
  const photos=await Promise.all(slots.map(async slot=>{try{const src=slot.image||productFor(slot)?.image;return src?await loadCanvasImage(src):null}catch{return null}}));
  ktalibonV2FrontGroups.forEach((group,groupIndex)=>{
-  drawKtalibonV2FrontHeader(ctx,group,groupIndex);
   const indices=slots.map((slot,index)=>slot.group===groupIndex?index:-1).filter(index=>index>=0);
   for(let column=0;column<indices.length;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
@@ -67,17 +66,15 @@ async function ktalibonV2FrontCanvas({width=3508,height=2480}={}){
   }
  });
  restoreVersion2CardBorders(ctx,KTALIBON_V2_FRONT_ID);
+ ktalibonV2FrontGroups.forEach((group,index)=>drawKtalibonV2FrontHeader(ctx,group,index));
  return canvas;
 }
 
 function ktalibonV2FrontLabel(index){return ktalibonV2FrontState().groupNames[index]?.trim()||ktalibonV2FrontGroups[index].name}
 function drawKtalibonV2FrontHeader(ctx,group,index){
- const title=ktalibonV2FrontLabel(index);if(title===group.name)return;
- ctx.save();const center=index>=4;ctx.fillStyle=center?'#bb0016':'#fff8ec';ctx.fillRect(group.headerX,group.headerY,group.headerW,group.headerH);
- ctx.fillStyle=center?'#fff8ec':'#bb0016';ctx.font='800 52px Outfit, Arial, sans-serif';ctx.textBaseline='middle';ctx.textAlign=center?'center':'left';
- ctx.fillText(title.toUpperCase(),group.headerX+(center?group.headerW/2:0),group.headerY+group.headerH/2,group.headerW-20);
- if(!center){const width=Math.min(ctx.measureText(title.toUpperCase()).width,group.headerW-20);if(width<group.headerW-50){ctx.fillRect(group.headerX+width+20,group.headerY+group.headerH/2+10,group.headerW-width-20,7)}}
- ctx.restore();
+ const label=ktalibonV2FrontLabel(index);
+ if(label===group.name)return;
+ drawVersion2CategoryHeading(ctx,KTALIBON_V2_FRONT_ID,index,ktalibonV2FrontArtwork,label);
 }
 function syncKtalibonV2FrontControls(){
  let panel=$('ktalibonV2FrontCategoryControls');

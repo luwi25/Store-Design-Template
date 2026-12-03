@@ -34,7 +34,6 @@ async function unicoV2FrontCanvas({width=3508,height=2480}={}){
  const slots=unicoV2FrontState().slots;
  const photos=await Promise.all(slots.map(async slot=>{try{const src=slot.image||productFor(slot)?.image;return src?await loadCanvasImage(src):null}catch{return null}}));
  unicoV2FrontGroups.forEach((group,groupIndex)=>{
-  drawUnicoV2FrontHeader(ctx,group,groupIndex);
   const indices=slots.map((slot,index)=>slot.group===groupIndex?index:-1).filter(index=>index>=0);
   for(let column=0;column<indices.length;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
@@ -71,13 +70,15 @@ async function unicoV2FrontCanvas({width=3508,height=2480}={}){
   }
  });
  restoreVersion2CardBorders(ctx,UNICO_V2_FRONT_ID);
+ unicoV2FrontGroups.forEach((group,index)=>drawUnicoV2FrontHeader(ctx,group,index));
  return canvas;
 }
 
 function unicoV2FrontLabel(index){return unicoV2FrontState().groupNames[index]?.trim()||unicoV2FrontGroups[index].name}
 function drawUnicoV2FrontHeader(ctx,group,index){
- if(index===7||unicoV2FrontLabel(index)===group.name)return;
- ctx.save();ctx.fillStyle='#b00000';roundRect(ctx,group.headerX,group.headerY,group.headerW,index>=5?106:90,40);ctx.fill();ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`italic 800 ${index>=5?74:52}px Outfit, Arial, sans-serif`;ctx.fillText(unicoV2FrontLabel(index).toUpperCase(),group.headerX+group.headerW/2,group.headerY+(index>=5?53:45),group.headerW-30);ctx.restore();
+ const label=unicoV2FrontLabel(index);
+ if(label===group.name)return;
+ drawVersion2CategoryHeading(ctx,UNICO_V2_FRONT_ID,index,unicoV2FrontArtwork,label);
 }
 function syncUnicoV2FrontControls(){
  let panel=$('unicoV2FrontCategoryControls');

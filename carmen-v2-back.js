@@ -34,7 +34,6 @@ async function carmenV2BackCanvas({width=3508,height=2480}={}){
  const slots=carmenV2BackState().slots;
  const photos=await Promise.all(slots.map(async slot=>{try{const src=slot.image||productFor(slot)?.image;return src?await loadCanvasImage(src):null}catch{return null}}));
  carmenV2BackGroups.forEach((group,groupIndex)=>{
-  drawCarmenV2BackHeader(ctx,group,groupIndex);
   const indices=slots.map((slot,index)=>slot.group===groupIndex?index:-1).filter(index=>index>=0);
   for(let column=0;column<indices.length;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
@@ -64,13 +63,15 @@ async function carmenV2BackCanvas({width=3508,height=2480}={}){
   }
  });
  restoreVersion2CardBorders(ctx,CARMEN_V2_BACK_ID);
+ carmenV2BackGroups.forEach((group,index)=>drawCarmenV2BackHeader(ctx,group,index));
  return canvas;
 }
 
 function carmenV2BackLabel(index){return carmenV2BackState().groupNames[index]?.trim()||carmenV2BackGroups[index].name}
 function drawCarmenV2BackHeader(ctx,group,index){
- if(carmenV2BackLabel(index)===group.name)return;
- ctx.save();ctx.fillStyle='#b00000';roundRect(ctx,group.headerX,group.headerY,group.headerW,70,40);ctx.fill();ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`italic 800 ${52}px Outfit, Arial, sans-serif`;ctx.fillText(carmenV2BackLabel(index).toUpperCase(),group.headerX+group.headerW/2,group.headerY+(35),group.headerW-30);ctx.restore();
+ const label=carmenV2BackLabel(index);
+ if(label===group.name)return;
+ drawVersion2CategoryHeading(ctx,CARMEN_V2_BACK_ID,index,carmenV2BackArtwork,label);
 }
 function syncCarmenV2BackControls(){
  let panel=$('carmenV2BackCategoryControls');

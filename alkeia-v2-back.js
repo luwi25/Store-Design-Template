@@ -34,7 +34,6 @@ async function alkeiaV2BackCanvas({width=3508,height=2480}={}){
  const slots=alkeiaV2BackState().slots;
  const photos=await Promise.all(slots.map(async slot=>{try{const src=slot.image||productFor(slot)?.image;return src?await loadCanvasImage(src):null}catch{return null}}));
  alkeiaV2BackGroups.forEach((group,groupIndex)=>{
-  drawAlkeiaV2BackHeader(ctx,group,groupIndex);
   const indices=slots.map((slot,index)=>slot.group===groupIndex?index:-1).filter(index=>index>=0);
   for(let column=0;column<5;column++){
    const index=indices[column],slot=slots[index],product=slot&&productFor(slot);
@@ -60,19 +59,15 @@ async function alkeiaV2BackCanvas({width=3508,height=2480}={}){
   }
  });
  restoreVersion2CardBorders(ctx,ALKEIA_V2_BACK_ID);
+ alkeiaV2BackGroups.forEach((group,index)=>drawAlkeiaV2BackHeader(ctx,group,index));
  return canvas;
 }
 
 function alkeiaV2BackLabel(index){return alkeiaV2BackState().groupNames[index]?.trim()||alkeiaV2BackGroups[index].name}
 function drawAlkeiaV2BackHeader(ctx,group,index){
- ctx.save();ctx.translate(group.panel*1172,0);ctx.fillStyle='#f45a00';roundRect(ctx,28,group.headerY,1116,69,30);ctx.fill();
- const title=alkeiaV2BackLabel(index).toUpperCase();let size=43;
- ctx.textAlign='left';ctx.textBaseline='middle';ctx.font=`800 ${size}px Outfit, Arial, sans-serif`;
- while(ctx.measureText(title).width>1060&&size>16){size--;ctx.font=`800 ${size}px Outfit, Arial, sans-serif`}
- ctx.fillStyle='#ffffff';ctx.fillText(title,48,group.headerY+34,1060);
- const start=48+ctx.measureText(title).width+18;
- if(start<1100){ctx.strokeStyle='#ffed00';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(start,group.headerY+34);ctx.lineTo(1118,group.headerY+34);ctx.stroke()}
- ctx.restore();
+ const label=alkeiaV2BackLabel(index);
+ if(label===group.name)return;
+ drawVersion2CategoryHeading(ctx,ALKEIA_V2_BACK_ID,index,alkeiaV2BackArtwork,label);
 }
 function syncAlkeiaV2BackControls(){
  let panel=$('alkeiaV2BackCategoryControls');
