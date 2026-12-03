@@ -70,6 +70,10 @@ for case in cases:
   if key=='weldon-ubay-v2-front' and i==6:
    m=np.isin(labels,[z[0] for z in candidates if z[6]<1600]).astype(np.uint8)*255
   m=cv2.dilate(m,np.ones((21,21),np.uint8))
+  if key=='home-v2-front' and i==5:
+   # The dark extrusion under "& MORE" crosses the white/gold banner edge.
+   # White-letter detection misses it; restore that strip from clean flanks.
+   m[1510-t:1566-t,1595-l:1910-l]=255
   ys,xs=np.where(m);ml,mr,mt,mb=xs.min(),xs.max()+1,ys.min(),ys.max()+1
   spans=[]
   for yy in range(mt,mb):

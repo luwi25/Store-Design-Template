@@ -31,6 +31,12 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
    migrated.groupNames=current.groups.map(()=> 'NEW CATEGORY');
    if(current.get()!==migrated||!current.get().slots[0].image)throw Error('Migration repeated');
    const edited=await current.canvas();
+   if(id==='home-v2-front'){
+    // The original "& MORE" extrusion crossed the gold/white lower border.
+    // Renaming must restore a light border here, not leave a dark blue tab.
+    const edge=edited.getContext('2d').getImageData(1740,1552,1,1).data;
+    if(edge[0]<170||edge[1]<140)throw Error('Old heading shadow remains on banner border');
+   }
    const preview=document.createElement('canvas');preview.width=1403;preview.height=992;preview.getContext('2d').drawImage(edited,0,0,1403,992);
    return {changed,preview:preview.toDataURL()};
   },{prefix,id,count:seeds.length});
