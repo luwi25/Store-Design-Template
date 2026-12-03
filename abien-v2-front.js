@@ -81,7 +81,7 @@ function syncAbienV2FrontControls(){
  if(!panel){
   panel=document.createElement('section');panel.id='abienV2FrontCategoryControls';panel.className='panel';panel.hidden=true;
   const title=document.createElement('h2');title.textContent='Section headings';panel.append(title);
-  abienV2FrontGroups.slice(0,5).forEach((group,index)=>{
+  abienV2FrontGroups.forEach((group,index)=>{
    const field=document.createElement('div');field.className='field';const label=document.createElement('label');label.htmlFor='abienV2FrontLabel-'+index;label.textContent='Section '+(index+1)+' heading';
    const input=document.createElement('input');input.id=label.htmlFor;input.type='text';input.maxLength=48;input.placeholder=group.name;
    input.addEventListener('input',()=>{abienV2FrontState().groupNames[index]=input.value;renderPoster();save()});field.append(label,input);panel.append(field);
@@ -90,5 +90,5 @@ function syncAbienV2FrontControls(){
   $('homeBackCategoryControls').after(panel);
  }
  panel.hidden=state.templateId!==ABIEN_V2_FRONT_ID;
- if(!panel.hidden)abienV2FrontGroups.slice(0,5).forEach((group,index)=>{const input=$('abienV2FrontLabel-'+index);if(document.activeElement!==input)input.value=abienV2FrontState().groupNames[index]??group.name});
+ if(!panel.hidden)abienV2FrontGroups.forEach((group,index)=>{const input=$('abienV2FrontLabel-'+index);if(document.activeElement!==input)input.value=abienV2FrontState().groupNames[index]??group.name});
 }
