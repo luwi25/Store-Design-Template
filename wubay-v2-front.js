@@ -81,7 +81,7 @@ function syncWubayV2FrontControls(){
  if(!panel){
   panel=document.createElement('section');panel.id='wubayV2FrontCategoryControls';panel.className='panel';panel.hidden=true;
   const title=document.createElement('h2');title.textContent='Section headings';panel.append(title);
-  wubayV2FrontGroups.slice(0,5).forEach((group,index)=>{
+  wubayV2FrontGroups.forEach((group,index)=>{
    const field=document.createElement('div');field.className='field';const label=document.createElement('label');label.htmlFor='wubayV2FrontLabel-'+index;label.textContent='Section '+(index+1)+' heading';
    const input=document.createElement('input');input.id=label.htmlFor;input.type='text';input.maxLength=48;input.placeholder=group.name;
    input.addEventListener('input',()=>{wubayV2FrontState().groupNames[index]=input.value;renderPoster();save()});field.append(label,input);panel.append(field);
@@ -90,5 +90,5 @@ function syncWubayV2FrontControls(){
   $('homeBackCategoryControls').after(panel);
  }
  panel.hidden=state.templateId!==WUBAY_V2_FRONT_ID;
- if(!panel.hidden)wubayV2FrontGroups.slice(0,5).forEach((group,index)=>{const input=$('wubayV2FrontLabel-'+index);if(document.activeElement!==input)input.value=wubayV2FrontState().groupNames[index]??group.name});
+ if(!panel.hidden)wubayV2FrontGroups.forEach((group,index)=>{const input=$('wubayV2FrontLabel-'+index);if(document.activeElement!==input)input.value=wubayV2FrontState().groupNames[index]??group.name});
 }
