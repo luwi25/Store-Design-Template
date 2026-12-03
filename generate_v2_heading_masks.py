@@ -75,7 +75,7 @@ for case in cases:
   for yy in range(mt,mb):
    xx=np.where(m[yy,ml:mr]>0)[0];edges=np.diff(np.r_[False,m[yy,ml:mr]>0,False].astype(int));starts=np.where(edges==1)[0];ends=np.where(edges==-1)[0]
    spans.append([int(v) for ab in zip(starts,ends) for v in ab])
-  rows.append({'x':int(l+ml),'y':int(t+mt),'w':int(mr-ml),'h':int(mb-mt),'rows':spans,'label':[x,y,w,h],'fontSize':int(min(78,max(24,typical/0.74))),'color':('#111' if key.startswith(('kazumi-dauis','home-express-tisa')) else '#bb0016' if key.startswith('kazumi-talibon') and not (key.endswith('front') and i>=4) else '#fff'),'italic':not key.startswith(('alkeia-balamban','kazumi-dauis','home-express-tisa','kazumi-talibon'))})
+  rows.append({'x':int(l+ml),'y':int(t+mt),'w':int(mr-ml),'h':int(mb-mt),'rows':spans,'label':[x,y,w,h],'fontSize':int(min(78,max(24,typical/0.74))),'color':('#111' if key.startswith(('kazumi-dauis','home-express-tisa')) else '#bb0016' if key.startswith('kazumi-talibon') and not (key.endswith('front') and i>=4) else '#fff'),'italic':not (key.startswith('amikka-bien-unido') and i<5) and not key.startswith(('alkeia-balamban','kazumi-dauis','home-express-tisa','kazumi-talibon'))})
   if len(chosen)<4:bad.append((key,i,'few',len(chosen)))
  out[key]=rows
 (ROOT/'v2-heading-masks.json').write_text(json.dumps(out,separators=(',',':')))
