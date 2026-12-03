@@ -31,7 +31,7 @@ for case in cases:
   elif key.startswith('kazumi-talibon') and not (key.endswith('front') and i>=4):white=((roi[:,:,2]>100)&(roi[:,:,1]<100)&(roi[:,:,0]<100)).astype(np.uint8)*255
   else:
    white=(roi.min(axis=2)>160).astype(np.uint8)*255
-   if key=='oneplus-clarin-v2-front' and i==5:white=((roi[:,:,2]>170)&(roi[:,:,1]>150)).astype(np.uint8)*255
+   if (key=='oneplus-clarin-v2-front' and i==5) or (key=='weldon-ubay-v2-front' and i==6):white=((roi[:,:,2]>170)&(roi[:,:,1]>150)).astype(np.uint8)*255
   n,labels,stats,_=cv2.connectedComponentsWithStats(white)
   candidates=[]
   for j,(cx,cy,cw,ch,area) in enumerate(stats[1:],1):
@@ -67,6 +67,8 @@ for case in cases:
   if windows:
    m[:]=0
    for x1,y1,x2,y2 in windows:m[max(0,y1-t):min(bt-t,y2-t),max(0,x1-l):min(r-l,x2-l)]=white[max(0,y1-t):min(bt-t,y2-t),max(0,x1-l):min(r-l,x2-l)]
+  if key=='weldon-ubay-v2-front' and i==6:
+   m=np.isin(labels,[z[0] for z in candidates if z[6]<1600]).astype(np.uint8)*255
   m=cv2.dilate(m,np.ones((21,21),np.uint8))
   ys,xs=np.where(m);ml,mr,mt,mb=xs.min(),xs.max()+1,ys.min(),ys.max()+1
   spans=[]
