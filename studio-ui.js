@@ -250,7 +250,7 @@ function syncAdminTemplateStoreFilter(){
  const previous=select.value;
  if(select.dataset.names!==JSON.stringify(names)){
   select.replaceChildren();const all=document.createElement('option');all.value='';all.textContent='All stores';select.append(all);
-  for(const name of names){const option=document.createElement('option');option.value=name;option.textContent=name;select.append(option)}
+  for(const name of [...names].sort((a,b)=>a.localeCompare(b,undefined,{sensitivity:'base'}))){const option=document.createElement('option');option.value=name;option.textContent=name;select.append(option)}
   select.dataset.names=JSON.stringify(names);select.value=names.includes(previous)?previous:'';
  }
  field.hidden=storeFilter!=='all';
