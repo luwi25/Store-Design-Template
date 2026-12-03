@@ -33,8 +33,8 @@ Both stores' Template #2 designs are included in the same Monday run:
 Home Express Version 2 (Template #3) and Pesoplus Version 2 rank departments independently of
 the older designs. Within each Version 2 pair, category ranks continue
 from Front to Back without repeating departments. Each category uses its
-highest-selling products. Home Express Front group 7 independently shows the top six eligible
-products (overlap with category sections is allowed). Pesoplus keeps its store
+highest-selling products. Home Express uses six five-product categories on Front
+and ten on Back. Pesoplus keeps its store
 information panel unchanged and has no added best-seller section.
 
 Then public/ is rebuilt, the test suite runs, and the result is
@@ -709,13 +709,12 @@ def apply_home_template_3(repo, state, products_by_id, prefix, rows):
 def apply_version_2_pair(repo, state, products_by_id, prefix, rows, store_id):
     """Rank departments once and continue category positions from front to back.
 
-    Only Home Express Basak has an existing right-panel best-seller showcase.
-    Keep geometry and typography; do not consume category ranks for that showcase.
+    Keep the current artwork geometry and typography on both sides.
     """
     if store_id == 'home-express-basak':
-        specs = [('homeV2Front', 'home-v2-front', [5]*7+[6]),
+        specs = [('homeV2Front', 'home-v2-front', [5]*6),
                  ('homeV2Back', 'home-v2-back', [5]*10)]
-        featured_group = 7
+        featured_group = None
     elif store_id == 'pesoplus-mambaling':
         specs = [('pesoV2Front', 'peso-v2-front', [5]*8),
                  ('pesoV2Back', 'peso-v2-back', [5]*10)]

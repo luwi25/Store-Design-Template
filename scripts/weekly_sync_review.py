@@ -143,28 +143,28 @@ class LandscapeTemplate3Review(unittest.TestCase):
             self.assertTrue(all(c.args[3] == 'sales-heb' for c in upsert.call_args_list))
             return entries
 
-    def test_rankings_featured_slots_and_isolation(self):
+    def test_current_layout_rankings_and_isolation(self):
         state, rows = self.scenario()
         before = copy.deepcopy(state)
         rows += [dict(rows[0]), dict(rows[0], stockno='EXCLUDED', department='Grocery', units=99999)]
         self.assertTrue(sync.STORES['home-express-basak']['landscape_template_3'])
         self.assertFalse(sync.STORES['pesoplus-mambaling'].get('landscape_template_3'))
         entries = self.apply(state, rows)
-        self.assertEqual(len(entries), 91)
-        for key, groups in [('homeV2Front',7), ('homeV2Back',10)]:
-            self.assertEqual(state[key]['groupNames'][:groups], [f'Dept {i}' for i in range(7 if key=='homeV2Back' else 0,(7 if key=='homeV2Back' else 0)+groups)])
+        self.assertEqual(len(entries), 80)
+        for key, groups in [('homeV2Front',6), ('homeV2Back',10)]:
+            self.assertEqual(state[key]['groupNames'][:groups], [f'Dept {i}' for i in range(6 if key=='homeV2Back' else 0,(6 if key=='homeV2Back' else 0)+groups)])
             for group in range(groups):
                 slots = [s for s in state[key]['slots'] if s['group']==group]
                 start = 0
-                department = group+7 if key=='homeV2Back' else group
+                department = group+6 if key=='homeV2Back' else group
                 self.assertEqual([s['productId'] for s in slots], [f'T3-{department}-{i}' for i in range(start,start+5)])
                 for i, slot in enumerate(slots):
                     self.assertEqual(slot['textSizes'], {'name':120})
                     self.assertNotIn('image', slot)
                     self.assertEqual(slot['details'], {'price':100+start+i})
                     self.assertEqual(slot['discountPercent'],0)
-        featured = state['homeV2Front']['slots'][35:]
-        self.assertEqual([s['productId'] for s in featured], [f'T3-0-{i}' for i in range(6)])
+        self.assertEqual(len(state['homeV2Front']['slots']),30)
+        self.assertEqual(state['homeV2Front']['artworkRevision'],before['homeV2Front']['artworkRevision'])
         for key in before:
             if key not in ('homeV2Front', 'homeV2Back'):
                 self.assertEqual(state[key], before[key], key)
@@ -175,7 +175,7 @@ class LandscapeTemplate3Review(unittest.TestCase):
             self.apply(state, rows[:size])
             for key in ('homeV2Front', 'homeV2Back'):
                 slots = state[key]['slots']
-                self.assertEqual(sum(s['productId'] is not None for s in slots),size*(2 if key=='homeV2Front' else 0))
+                self.assertEqual(sum(s['productId'] is not None for s in slots),size*(1 if key=='homeV2Front' else 0))
                 self.assertTrue(all('image' not in s and s['discountPercent']==0 for s in slots))
                 self.assertTrue(all(s['textSizes']=={'name':120} for s in slots))
 
