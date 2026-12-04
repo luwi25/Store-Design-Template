@@ -31,7 +31,7 @@ for case in cases:
   elif key.startswith('kazumi-talibon') and not (key.endswith('front') and i>=4):white=((roi[:,:,2]>100)&(roi[:,:,1]<100)&(roi[:,:,0]<100)).astype(np.uint8)*255
   else:
    white=(roi.min(axis=2)>160).astype(np.uint8)*255
-   if (key=='oneplus-clarin-v2-front' and i==5) or (key=='weldon-ubay-v2-front' and i==6):white=((roi[:,:,2]>170)&(roi[:,:,1]>150)).astype(np.uint8)*255
+   if (key=='oneplus-clarin-v2-front' and i==5) or (key=='weldon-ubay-v2-front' and i==6) or (key in ('penny-hinigaran-v2-front','dyson-himamaylan-v2-back') and i==6):white=((roi[:,:,2]>170)&(roi[:,:,1]>150)).astype(np.uint8)*255
   n,labels,stats,_=cv2.connectedComponentsWithStats(white)
   candidates=[]
   for j,(cx,cy,cw,ch,area) in enumerate(stats[1:],1):
@@ -69,6 +69,8 @@ for case in cases:
    for x1,y1,x2,y2 in windows:m[max(0,y1-t):min(bt-t,y2-t),max(0,x1-l):min(r-l,x2-l)]=white[max(0,y1-t):min(bt-t,y2-t),max(0,x1-l):min(r-l,x2-l)]
   if key=='weldon-ubay-v2-front' and i==6:
    m=np.isin(labels,[z[0] for z in candidates if z[6]<1600]).astype(np.uint8)*255
+  if key in ('penny-hinigaran-v2-front','dyson-himamaylan-v2-back') and i==6:
+   m=np.isin(labels,[z[0] for z in candidates]).astype(np.uint8)*255
   m=cv2.dilate(m,np.ones((21,21),np.uint8))
   if key=='home-v2-front' and i==5:
    # The dark extrusion under "& MORE" crosses the white/gold banner edge.
@@ -79,7 +81,7 @@ for case in cases:
   for yy in range(mt,mb):
    xx=np.where(m[yy,ml:mr]>0)[0];edges=np.diff(np.r_[False,m[yy,ml:mr]>0,False].astype(int));starts=np.where(edges==1)[0];ends=np.where(edges==-1)[0]
    spans.append([int(v) for ab in zip(starts,ends) for v in ab])
-  rows.append({'x':int(l+ml),'y':int(t+mt),'w':int(mr-ml),'h':int(mb-mt),'rows':spans,'label':[x,y,w,h],'fontSize':int(min(78,max(24,typical/0.74))),'color':('#111' if key.startswith(('kazumi-dauis','home-express-tisa')) else '#bb0016' if key.startswith('kazumi-talibon') and not (key.endswith('front') and i>=4) else '#fff'),'italic':not (key.startswith('amikka-bien-unido') and i<5) and not key.startswith(('alkeia-balamban','kazumi-dauis','home-express-tisa','kazumi-talibon'))})
+  rows.append({'x':int(l+ml),'y':int(t+mt),'w':int(mr-ml),'h':int(mb-mt),'rows':spans,'label':[x,y,w,h],'fontSize':int(min(78,max(24,typical/0.74))),'color':('#111' if key.startswith(('kazumi-dauis','home-express-tisa')) else '#bb0016' if key.startswith('kazumi-talibon') and not (key.endswith('front') and i>=4) else '#fff'),'italic':not (key.startswith('amikka-bien-unido') and i<5) and not key.startswith(('felcon-bato','alkeia-balamban','kazumi-dauis','home-express-tisa','kazumi-talibon'))})
   if len(chosen)<4:bad.append((key,i,'few',len(chosen)))
  out[key]=rows
 (ROOT/'v2-heading-masks.json').write_text(json.dumps(out,separators=(',',':')))
