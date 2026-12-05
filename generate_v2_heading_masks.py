@@ -69,7 +69,7 @@ for case in cases:
    for x1,y1,x2,y2 in windows:m[max(0,y1-t):min(bt-t,y2-t),max(0,x1-l):min(r-l,x2-l)]=white[max(0,y1-t):min(bt-t,y2-t),max(0,x1-l):min(r-l,x2-l)]
   if key=='weldon-ubay-v2-front' and i==6:
    m=np.isin(labels,[z[0] for z in candidates if z[6]<1600]).astype(np.uint8)*255
-  if key in ('penny-hinigaran-v2-front','dyson-himamaylan-v2-back') and i==6:
+  if (key in ('penny-hinigaran-v2-front','dyson-himamaylan-v2-back') and i==6) or (key=='hanson-cadiz-v2-back' and i==5):
    m=np.isin(labels,[z[0] for z in candidates]).astype(np.uint8)*255
   m=cv2.dilate(m,np.ones((21,21),np.uint8))
   if key=='home-v2-front' and i==5:
