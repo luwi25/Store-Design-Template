@@ -7,7 +7,7 @@ const html=fs.readFileSync('public/index.html','utf8');
  w.Image=class{constructor(){this.width=this.naturalWidth=1280;this.height=this.naturalHeight=1924}set src(v){queueMicrotask(()=>this.onload?.())}};
  w.HTMLDialogElement.prototype.showModal=function(){this.open=true};w.HTMLDialogElement.prototype.close=function(){this.open=false;this.dispatchEvent(new w.Event('close'))};
  w.HTMLCanvasElement.prototype.toDataURL=()=> 'data:image/png;base64,YWJj';
- w.HTMLCanvasElement.prototype.getContext=function(){return new Proxy({canvas:this,font:'',measureText:t=>({width:String(t).length*5}),fillText(){},drawImage(){}}, {get:(o,k)=>k in o?o[k]:(()=>{})})};
+ w.HTMLCanvasElement.prototype.getContext=function(){return new Proxy({canvas:this,getImageData:(x,y,w,h)=>({data:new Uint8ClampedArray(w*h*4)}),putImageData(){},font:'',measureText:t=>({width:String(t).length*5}),fillText(){},drawImage(){},createRadialGradient:()=>({addColorStop(){}}),createLinearGradient:()=>({addColorStop(){}})}, {get:(o,k)=>k in o?o[k]:(()=>{})})};
  const source=JSON.parse(fs.readFileSync('defaults/project.json','utf8')).state;
  let removeBgCalls=0;
  w.StoreDatabase={load:async()=>structuredClone(source),save:async()=>{},preserveLegacy:async()=>{},removeBackground:async(image)=>{removeBgCalls++;return {image:'data:image/png;base64,Y3V0b3V0',width:10,height:10}}};
