@@ -13780,7 +13780,8 @@ function syncUkingV2BackControls(){
 // Internal print contracts; version names are never user-facing labels.
 const TEMPLATE_VERSION_1 = Object.freeze({version:1,name:'Template Version 1'});
 const TEMPLATE_VERSION_2 = Object.freeze({version:2,name:'Template Version 2',paper:[297,210],width:3508,height:2480});
-function templateVersion(id=state.templateId){return [UKING_V2_FRONT_ID,UKING_V2_BACK_ID,KKAB_V2_FRONT_ID,KKAB_V2_BACK_ID,HANSON_V2_FRONT_ID,HANSON_V2_BACK_ID,KABANKALAN_V2_FRONT_ID,KABANKALAN_V2_BACK_ID,CATALINA_V2_FRONT_ID,CATALINA_V2_BACK_ID,KINGCO_V2_FRONT_ID,KINGCO_V2_BACK_ID,HIMAMAYLAN_V2_FRONT_ID,HIMAMAYLAN_V2_BACK_ID,ASTON_V2_FRONT_ID,ASTON_V2_BACK_ID,BAYAWAN_V2_FRONT_ID,BAYAWAN_V2_BACK_ID,DYSON_V2_FRONT_ID,DYSON_V2_BACK_ID,PENNY_V2_FRONT_ID,PENNY_V2_BACK_ID,FELCON_V2_FRONT_ID,FELCON_V2_BACK_ID,YUME_V2_FRONT_ID,YUME_V2_BACK_ID,ABIEN_V2_FRONT_ID,ABIEN_V2_BACK_ID,WUBAY_V2_FRONT_ID,WUBAY_V2_BACK_ID,PANGLAO_V2_FRONT_ID,PANGLAO_V2_BACK_ID,INABANGA_V2_FRONT_ID,INABANGA_V2_BACK_ID,GETAFE_V2_FRONT_ID,GETAFE_V2_BACK_ID,CLARIN_V2_FRONT_ID,CLARIN_V2_BACK_ID,MUBAY_V2_FRONT_ID,MUBAY_V2_BACK_ID,MLOON_V2_FRONT_ID,MLOON_V2_BACK_ID,MCARMEN_V2_FRONT_ID,MCARMEN_V2_BACK_ID,KTALIBON_V2_FRONT_ID,KTALIBON_V2_BACK_ID,AMIKKA_V2_FRONT_ID,AMIKKA_V2_BACK_ID,MOLLY_V2_FRONT_ID,MOLLY_V2_BACK_ID,DAUIS_V2_FRONT_ID,DAUIS_V2_BACK_ID,WILSTAR_V2_FRONT_ID,WILSTAR_V2_BACK_ID,WESTER_V2_FRONT_ID,WESTER_V2_BACK_ID,SIBONGA_V2_FRONT_ID,SIBONGA_V2_BACK_ID,ALBAL_V2_FRONT_ID,ALBAL_V2_BACK_ID,BOGO_V2_FRONT_ID,BOGO_V2_BACK_ID,BOGO_V2_FRONT_ID,ATOMI_V2_FRONT_ID,ATOMI_V2_BACK_ID,ALPHA_V2_FRONT_ID,ALPHA_V2_BACK_ID,SHELDON_V2_FRONT_ID,SHELDON_V2_FRONT_ID,SHELDON_V2_BACK_ID,CARCAR_V2_FRONT_ID,CARCAR_V2_BACK_ID,TAYUD_V2_FRONT_ID,TAYUD_V2_BACK_ID,TALISAY_V2_BACK_ID,OPON_V2_FRONT_ID,OPON_V2_BACK_ID,CATMON_V2_FRONT_ID,CATMON_V2_BACK_ID,BALAMBAN_V2_FRONT_ID,BALAMBAN_V2_BACK_ID,DANAO_V2_FRONT_ID,DANAO_V2_BACK_ID,PINAM_V2_BACK_ID,PINAM_V2_FRONT_ID,CARMEN_V2_FRONT_ID,CARMEN_V2_BACK_ID,BABAG_V2_BACK_ID,BABAG_V2_FRONT_ID,PESO_V2_BACK_ID,PESO_V2_FRONT_ID,UBEST_V2_FRONT_ID,UBEST_V2_BACK_ID,TISA_V2_FRONT_ID,TISA_V2_BACK_ID,KAZUMI_V2_BACK_ID,KAZUMI_V2_FRONT_ID,ONEPLUS_V2_BACK_ID,ONEPLUS_V2_FRONT_ID,GINSEY_V2_BACK_ID,UNICO_V2_FRONT_ID,WELMART_V2_BACK_ID,WELMART_V2_FRONT_ID,GINSEY_V2_FRONT_ID,BESTCO_V2_BACK_ID,BESTCO_V2_FRONT_ID,HOME_V2_BACK_ID,HOME_V2_FRONT_ID,ALKEIA_V2_FRONT_ID,ALKEIA_V2_BACK_ID].includes(id)?TEMPLATE_VERSION_2:TEMPLATE_VERSION_1}
+function version2TemplateIds(){return [...new Set([UKING_V2_FRONT_ID,UKING_V2_BACK_ID,KKAB_V2_FRONT_ID,KKAB_V2_BACK_ID,HANSON_V2_FRONT_ID,HANSON_V2_BACK_ID,KABANKALAN_V2_FRONT_ID,KABANKALAN_V2_BACK_ID,CATALINA_V2_FRONT_ID,CATALINA_V2_BACK_ID,KINGCO_V2_FRONT_ID,KINGCO_V2_BACK_ID,HIMAMAYLAN_V2_FRONT_ID,HIMAMAYLAN_V2_BACK_ID,ASTON_V2_FRONT_ID,ASTON_V2_BACK_ID,BAYAWAN_V2_FRONT_ID,BAYAWAN_V2_BACK_ID,DYSON_V2_FRONT_ID,DYSON_V2_BACK_ID,PENNY_V2_FRONT_ID,PENNY_V2_BACK_ID,FELCON_V2_FRONT_ID,FELCON_V2_BACK_ID,YUME_V2_FRONT_ID,YUME_V2_BACK_ID,ABIEN_V2_FRONT_ID,ABIEN_V2_BACK_ID,WUBAY_V2_FRONT_ID,WUBAY_V2_BACK_ID,PANGLAO_V2_FRONT_ID,PANGLAO_V2_BACK_ID,INABANGA_V2_FRONT_ID,INABANGA_V2_BACK_ID,GETAFE_V2_FRONT_ID,GETAFE_V2_BACK_ID,CLARIN_V2_FRONT_ID,CLARIN_V2_BACK_ID,MUBAY_V2_FRONT_ID,MUBAY_V2_BACK_ID,MLOON_V2_FRONT_ID,MLOON_V2_BACK_ID,MCARMEN_V2_FRONT_ID,MCARMEN_V2_BACK_ID,KTALIBON_V2_FRONT_ID,KTALIBON_V2_BACK_ID,AMIKKA_V2_FRONT_ID,AMIKKA_V2_BACK_ID,MOLLY_V2_FRONT_ID,MOLLY_V2_BACK_ID,DAUIS_V2_FRONT_ID,DAUIS_V2_BACK_ID,WILSTAR_V2_FRONT_ID,WILSTAR_V2_BACK_ID,WESTER_V2_FRONT_ID,WESTER_V2_BACK_ID,SIBONGA_V2_FRONT_ID,SIBONGA_V2_BACK_ID,ALBAL_V2_FRONT_ID,ALBAL_V2_BACK_ID,BOGO_V2_FRONT_ID,BOGO_V2_BACK_ID,BOGO_V2_FRONT_ID,ATOMI_V2_FRONT_ID,ATOMI_V2_BACK_ID,ALPHA_V2_FRONT_ID,ALPHA_V2_BACK_ID,SHELDON_V2_FRONT_ID,SHELDON_V2_FRONT_ID,SHELDON_V2_BACK_ID,CARCAR_V2_FRONT_ID,CARCAR_V2_BACK_ID,TAYUD_V2_FRONT_ID,TAYUD_V2_BACK_ID,TALISAY_V2_BACK_ID,OPON_V2_FRONT_ID,OPON_V2_BACK_ID,CATMON_V2_FRONT_ID,CATMON_V2_BACK_ID,BALAMBAN_V2_FRONT_ID,BALAMBAN_V2_BACK_ID,DANAO_V2_FRONT_ID,DANAO_V2_BACK_ID,PINAM_V2_BACK_ID,PINAM_V2_FRONT_ID,CARMEN_V2_FRONT_ID,CARMEN_V2_BACK_ID,BABAG_V2_BACK_ID,BABAG_V2_FRONT_ID,PESO_V2_BACK_ID,PESO_V2_FRONT_ID,UBEST_V2_FRONT_ID,UBEST_V2_BACK_ID,TISA_V2_FRONT_ID,TISA_V2_BACK_ID,KAZUMI_V2_BACK_ID,KAZUMI_V2_FRONT_ID,ONEPLUS_V2_BACK_ID,ONEPLUS_V2_FRONT_ID,GINSEY_V2_BACK_ID,UNICO_V2_FRONT_ID,WELMART_V2_BACK_ID,WELMART_V2_FRONT_ID,GINSEY_V2_FRONT_ID,BESTCO_V2_BACK_ID,BESTCO_V2_FRONT_ID,HOME_V2_BACK_ID,HOME_V2_FRONT_ID,ALKEIA_V2_FRONT_ID,ALKEIA_V2_BACK_ID])]}
+function templateVersion(id=state.templateId){return version2TemplateIds().includes(id)?TEMPLATE_VERSION_2:TEMPLATE_VERSION_1}
 function isTemplateVersion2(){return templateVersion().version===2}
 function syncTemplateVersionUI(){
  const landscape=isTemplateVersion2();poster.classList.toggle('landscape-template',landscape);window.dispatchEvent(new Event('template-preview-layout'));
@@ -18547,11 +18548,75 @@ function syncStoreDownloadMenu(){
   if(wrap.contains(document.activeElement))$('printBtn')?.focus();
  }
 }
+
+// Build one compressed page at a time; never retain full-resolution canvases.
+function createAllStoresPDF(pageCount,paper=[297,210]){
+ const parts=[],offsets=[0],encode=s=>new TextEncoder().encode(s);let length=0,pages=0;
+ const push=value=>{const data=typeof value==='string'?encode(value):value;parts.push(data);length+=data.length};
+ const object=(id,value)=>{offsets[id]=length;push(`${id} 0 obj\n${value}\nendobj\n`)};
+ const w=(paper[0]/25.4*72).toFixed(5),h=(paper[1]/25.4*72).toFixed(5);
+ push('%PDF-1.4\n');object(1,'<< /Type /Catalog /Pages 2 0 R >>');
+ object(2,`<< /Type /Pages /Kids [${Array.from({length:pageCount},(_,i)=>`${3+i*3} 0 R`).join(' ')}] /Count ${pageCount} >>`);
+ return {
+  async add(canvas){
+   const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('Page encoding failed')),'image/jpeg',.95));
+   const bytes=new Uint8Array(await blob.arrayBuffer()),id=3+pages*3;
+   object(id,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${w} ${h}] /Resources << /XObject << /Sheet ${id+2} 0 R >> >> /Contents ${id+1} 0 R >>`);
+   const commands=`q\n${w} 0 0 ${h} 0 0 cm\n/Sheet Do\nQ\n`;
+   object(id+1,`<< /Length ${encode(commands).length} >>\nstream\n${commands}endstream`);
+   offsets[id+2]=length;push(`${id+2} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${canvas.width} /Height ${canvas.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${bytes.length} >>\nstream\n`);
+   push(bytes);push('\nendstream\nendobj\n');pages++;
+  },
+  finish(){
+   if(pages!==pageCount)throw Error('Incomplete PDF');
+   const count=3+pages*3,xref=length;push(`xref\n0 ${count}\n0000000000 65535 f \n`);
+   for(let id=1;id<count;id++)push(`${String(offsets[id]).padStart(10,'0')} 00000 n \n`);
+   push(`trailer\n<< /Size ${count} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
+   return new Blob(parts,{type:'application/pdf'});
+  }
+ };
+}
+let allStoresPDFBusy=false;
+async function exportAllStoresVersion2PDF(){
+ if(storeFilter!=='all'||allStoresPDFBusy)return;
+ if(hasUnsavedProductEdit()){showNotice('Save or cancel your product edits before downloading all stores.');return}
+ allStoresPDFBusy=true;
+ const button=$('allStoresV2PdfBtn');button.disabled=true;button.setAttribute('aria-busy','true');
+ const dialog=document.createElement('dialog'),title=document.createElement('h2'),status=document.createElement('p'),progress=document.createElement('progress'),cancel=document.createElement('button');
+ dialog.id='allStoresPDFProgress';title.textContent='All stores ? Version 2 PDF';status.setAttribute('role','status');cancel.type='button';cancel.className='btn';cancel.textContent='Cancel';
+ dialog.append(title,status,progress,cancel);document.body.append(dialog);let cancelled=false,original=null;
+ const stop=()=>{cancelled=true;cancel.disabled=true;status.textContent='Cancelling?'};
+ cancel.onclick=stop;dialog.addEventListener('cancel',e=>{e.preventDefault();stop()});dialog.showModal();
+ try{
+  status.textContent='Preparing templates?';
+  if(!await flushDatabaseSave())throw Error('Save pending changes before exporting.');
+  original=state;state=structuredClone(original);initTemplateSettings.call(null);
+  const ids=version2TemplateIds().sort((a,b)=>{
+   const store=id=>templateName(id,id).replace(/ - (FRONT|BACK)$/i,'');
+   return store(a).localeCompare(store(b))||Number(/-back$/.test(a))-Number(/-back$/.test(b))||a.localeCompare(b);
+  });
+  progress.max=ids.length;progress.value=0;const pdf=createAllStoresPDF(ids.length);
+  for(let i=0;i<ids.length;i++){
+   if(cancelled)break;state.templateId=ids[i];
+   status.textContent=`Page ${i+1} of ${ids.length}: ${templateName(ids[i],ids[i])}`;
+   await new Promise(resolve=>setTimeout(resolve,0));if(cancelled)break;
+   await ensureTemplateArtwork(ids[i]);const canvas=await exportPosterCanvas(TEMPLATE_VERSION_2);
+   try{if(!cancelled)await pdf.add(canvas)}finally{canvas.width=canvas.height=1}
+   progress.value=i+1;
+  }
+  if(cancelled){showNotice('All-stores PDF cancelled.');return}
+  const url=URL.createObjectURL(pdf.finish()),link=document.createElement('a');link.href=url;link.download='All stores - Template Version 2.pdf';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  showNotice(`Downloaded ${ids.length} Version 2 pages. Print on A4 landscape.`);
+ }catch(error){console.error(error);showNotice('Could not create the all-stores PDF. '+error.message)}
+ finally{if(original)state=original;allStoresPDFBusy=false;button.disabled=false;button.removeAttribute('aria-busy');dialog.close();dialog.remove();$('downloadMenuButton')?.focus()}
+}
+
 function setupDownloadMenu(){
  const pdf=$('pdfBtn'),png=$('pngBtn');if(!pdf||!png)return;
  const backup=$('downloadDatabaseBackup');
  const printPng=$('printPngBtn');
- const downloadButtons=[pdf,printPng,png,backup].filter(Boolean);
+ const allStores=document.createElement('button');allStores.id='allStoresV2PdfBtn';allStores.type='button';allStores.className='btn';allStores.textContent='Download all stores ? Version 2 PDF';allStores.onclick=exportAllStoresVersion2PDF;
+ const downloadButtons=[pdf,allStores,printPng,png,backup].filter(Boolean);
  const wrap=document.createElement('div');wrap.className='download-dropdown';wrap.hidden=true;
  const toggle=document.createElement('button');toggle.id='downloadMenuButton';toggle.type='button';toggle.className='btn';toggle.textContent='Download ▾';
  toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls','downloadOptions');
@@ -18568,7 +18633,7 @@ function setupDownloadMenu(){
  options.addEventListener('click',event=>{if(event.target.closest('button')&&!event.target.closest('button').disabled)close(true);else if(event.target.closest('button')?.getAttribute('aria-busy')==='true')close(true)});
  document.addEventListener('pointerdown',event=>{if(!wrap.contains(event.target))close()});
  wrap.addEventListener('focusout',()=>setTimeout(()=>{if(!wrap.contains(document.activeElement))close()},0));
- const sync=()=>{const busy=[pdf,printPng,png].filter(Boolean).find(b=>b.getAttribute('aria-busy')==='true');toggle.textContent=busy?(busy===pdf?'Preparing PDF…':'Preparing PNG…'):'Download ▾';toggle.setAttribute('aria-busy',String(Boolean(busy)));toggle.disabled=Boolean(busy)||downloadButtons.every(b=>b.disabled)};
+ const sync=()=>{const busy=[pdf,allStores,printPng,png].filter(Boolean).find(b=>b.getAttribute('aria-busy')==='true');toggle.textContent=busy?((busy===pdf||busy===allStores)?'Preparing PDF…':'Preparing PNG…'):'Download ▾';toggle.setAttribute('aria-busy',String(Boolean(busy)));toggle.disabled=Boolean(busy)||downloadButtons.every(b=>b.disabled)};
  const observer=new MutationObserver(sync);for(const button of downloadButtons)observer.observe(button,{attributes:true,attributeFilter:['disabled','aria-busy']});sync();
 }
 

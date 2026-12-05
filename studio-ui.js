@@ -120,11 +120,74 @@ function syncStoreDownloadMenu(){
   if(wrap.contains(document.activeElement))$('printBtn')?.focus();
  }
 }
+// Build one compressed page at a time; never retain full-resolution canvases.
+function createAllStoresPDF(pageCount,paper=[297,210]){
+ const parts=[],offsets=[0],encode=s=>new TextEncoder().encode(s);let length=0,pages=0;
+ const push=value=>{const data=typeof value==='string'?encode(value):value;parts.push(data);length+=data.length};
+ const object=(id,value)=>{offsets[id]=length;push(`${id} 0 obj\n${value}\nendobj\n`)};
+ const w=(paper[0]/25.4*72).toFixed(5),h=(paper[1]/25.4*72).toFixed(5);
+ push('%PDF-1.4\n');object(1,'<< /Type /Catalog /Pages 2 0 R >>');
+ object(2,`<< /Type /Pages /Kids [${Array.from({length:pageCount},(_,i)=>`${3+i*3} 0 R`).join(' ')}] /Count ${pageCount} >>`);
+ return {
+  async add(canvas){
+   const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('Page encoding failed')),'image/jpeg',.95));
+   const bytes=new Uint8Array(await blob.arrayBuffer()),id=3+pages*3;
+   object(id,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${w} ${h}] /Resources << /XObject << /Sheet ${id+2} 0 R >> >> /Contents ${id+1} 0 R >>`);
+   const commands=`q\n${w} 0 0 ${h} 0 0 cm\n/Sheet Do\nQ\n`;
+   object(id+1,`<< /Length ${encode(commands).length} >>\nstream\n${commands}endstream`);
+   offsets[id+2]=length;push(`${id+2} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${canvas.width} /Height ${canvas.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${bytes.length} >>\nstream\n`);
+   push(bytes);push('\nendstream\nendobj\n');pages++;
+  },
+  finish(){
+   if(pages!==pageCount)throw Error('Incomplete PDF');
+   const count=3+pages*3,xref=length;push(`xref\n0 ${count}\n0000000000 65535 f \n`);
+   for(let id=1;id<count;id++)push(`${String(offsets[id]).padStart(10,'0')} 00000 n \n`);
+   push(`trailer\n<< /Size ${count} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
+   return new Blob(parts,{type:'application/pdf'});
+  }
+ };
+}
+let allStoresPDFBusy=false;
+async function exportAllStoresVersion2PDF(){
+ if(storeFilter!=='all'||allStoresPDFBusy)return;
+ if(hasUnsavedProductEdit()){showNotice('Save or cancel your product edits before downloading all stores.');return}
+ allStoresPDFBusy=true;
+ const button=$('allStoresV2PdfBtn');button.disabled=true;button.setAttribute('aria-busy','true');
+ const dialog=document.createElement('dialog'),title=document.createElement('h2'),status=document.createElement('p'),progress=document.createElement('progress'),cancel=document.createElement('button');
+ dialog.id='allStoresPDFProgress';title.textContent='All stores ? Version 2 PDF';status.setAttribute('role','status');cancel.type='button';cancel.className='btn';cancel.textContent='Cancel';
+ dialog.append(title,status,progress,cancel);document.body.append(dialog);let cancelled=false,original=null;
+ const stop=()=>{cancelled=true;cancel.disabled=true;status.textContent='Cancelling?'};
+ cancel.onclick=stop;dialog.addEventListener('cancel',e=>{e.preventDefault();stop()});dialog.showModal();
+ try{
+  status.textContent='Preparing templates?';
+  if(!await flushDatabaseSave())throw Error('Save pending changes before exporting.');
+  original=state;state=structuredClone(original);initTemplateSettings.call(null);
+  const ids=version2TemplateIds().sort((a,b)=>{
+   const store=id=>templateName(id,id).replace(/ - (FRONT|BACK)$/i,'');
+   return store(a).localeCompare(store(b))||Number(/-back$/.test(a))-Number(/-back$/.test(b))||a.localeCompare(b);
+  });
+  progress.max=ids.length;progress.value=0;const pdf=createAllStoresPDF(ids.length);
+  for(let i=0;i<ids.length;i++){
+   if(cancelled)break;state.templateId=ids[i];
+   status.textContent=`Page ${i+1} of ${ids.length}: ${templateName(ids[i],ids[i])}`;
+   await new Promise(resolve=>setTimeout(resolve,0));if(cancelled)break;
+   await ensureTemplateArtwork(ids[i]);const canvas=await exportPosterCanvas(TEMPLATE_VERSION_2);
+   try{if(!cancelled)await pdf.add(canvas)}finally{canvas.width=canvas.height=1}
+   progress.value=i+1;
+  }
+  if(cancelled){showNotice('All-stores PDF cancelled.');return}
+  const url=URL.createObjectURL(pdf.finish()),link=document.createElement('a');link.href=url;link.download='All stores - Template Version 2.pdf';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  showNotice(`Downloaded ${ids.length} Version 2 pages. Print on A4 landscape.`);
+ }catch(error){console.error(error);showNotice('Could not create the all-stores PDF. '+error.message)}
+ finally{if(original)state=original;allStoresPDFBusy=false;button.disabled=false;button.removeAttribute('aria-busy');dialog.close();dialog.remove();$('downloadMenuButton')?.focus()}
+}
+
 function setupDownloadMenu(){
  const pdf=$('pdfBtn'),png=$('pngBtn');if(!pdf||!png)return;
  const backup=$('downloadDatabaseBackup');
  const printPng=$('printPngBtn');
- const downloadButtons=[pdf,printPng,png,backup].filter(Boolean);
+ const allStores=document.createElement('button');allStores.id='allStoresV2PdfBtn';allStores.type='button';allStores.className='btn';allStores.textContent='Download all stores ? Version 2 PDF';allStores.onclick=exportAllStoresVersion2PDF;
+ const downloadButtons=[pdf,allStores,printPng,png,backup].filter(Boolean);
  const wrap=document.createElement('div');wrap.className='download-dropdown';wrap.hidden=true;
  const toggle=document.createElement('button');toggle.id='downloadMenuButton';toggle.type='button';toggle.className='btn';toggle.textContent='Download ▾';
  toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls','downloadOptions');
@@ -141,7 +204,7 @@ function setupDownloadMenu(){
  options.addEventListener('click',event=>{if(event.target.closest('button')&&!event.target.closest('button').disabled)close(true);else if(event.target.closest('button')?.getAttribute('aria-busy')==='true')close(true)});
  document.addEventListener('pointerdown',event=>{if(!wrap.contains(event.target))close()});
  wrap.addEventListener('focusout',()=>setTimeout(()=>{if(!wrap.contains(document.activeElement))close()},0));
- const sync=()=>{const busy=[pdf,printPng,png].filter(Boolean).find(b=>b.getAttribute('aria-busy')==='true');toggle.textContent=busy?(busy===pdf?'Preparing PDF…':'Preparing PNG…'):'Download ▾';toggle.setAttribute('aria-busy',String(Boolean(busy)));toggle.disabled=Boolean(busy)||downloadButtons.every(b=>b.disabled)};
+ const sync=()=>{const busy=[pdf,allStores,printPng,png].filter(Boolean).find(b=>b.getAttribute('aria-busy')==='true');toggle.textContent=busy?((busy===pdf||busy===allStores)?'Preparing PDF…':'Preparing PNG…'):'Download ▾';toggle.setAttribute('aria-busy',String(Boolean(busy)));toggle.disabled=Boolean(busy)||downloadButtons.every(b=>b.disabled)};
  const observer=new MutationObserver(sync);for(const button of downloadButtons)observer.observe(button,{attributes:true,attributeFilter:['disabled','aria-busy']});sync();
 }
 

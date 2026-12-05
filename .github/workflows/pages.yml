@@ -40,6 +40,7 @@ jobs:
       - run: node studio-review.cjs
       - run: node studio-review.cjs --mobile
       - run: node background-remover-review.cjs
+      - run: node all-stores-v2-pdf-review.cjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         id: pages_artifact
